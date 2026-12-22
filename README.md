@@ -9,7 +9,7 @@ A minimalist, monochromatic, fully client-side encyclopedia and interactive atla
 - **03. Social Sciences & History (7):** Psychology, History, Economics, Sociology & Anthropology, Political Science & Law, Geography & Spatial Sciences, Business, Management & Finance
 - **04. Humanities & The Arts (4):** Philosophy, Literature, Linguistics & Media, The Arts, Religion & Mythology
 
-Total: **307 chapters**, **104 interactive SVG models**, **555 catalog entries**, **441 timeline events**, **192 schools/paradigms**, **1,829 glossary terms**, and **587 quiz items**.
+Total: **355 chapters**, **128 interactive SVG models**, **737 catalog entries**, **489 timeline events**, **208 schools/paradigms**, **2,022 glossary terms**, and **635 quiz items**.
 
 ## Run Locally
 

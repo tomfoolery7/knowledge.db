@@ -9,11 +9,11 @@ A bird’s-eye view of the four pillars and 23 disciplines mapped in **knowledge
 ## 01. Formal Sciences (5)
 Abstract tools of thought, proof, computation, uncertainty, and complexity.
 
-- **01.1 Mathematics** *(Complete — 12 chapters, 4 interactive models, 26 catalog entries, 18 timeline events, 8 schools, 72 glossary terms, 24 quiz items)* — Arithmetic & Number Theory, Algebra & Linear Algebra, Geometry & Topology, Calculus & Analysis, Discrete Math & Combinatorics, Applied Mathematics.
-- **01.2 Logic** *(Complete — 12 chapters, 4 interactive models, 32 catalog entries, 18 timeline events, 8 schools, 71 glossary terms, 24 quiz items)* — Propositional & Predicate Logic, Modal & Temporal Logic, Set Theory & Foundations, Computability & Proof Theory, Inductive & Informal Logic.
+- **01.1 Mathematics** *(Complete — 24 chapters, 10 interactive models, 72 catalog entries, 30 timeline events, 12 schools, 120 glossary terms, 36 quiz items)* — Arithmetic & Number Theory, Algebra & Galois Theory, Commutative & Algebraic Geometry, Topology, Calculus & Functional/Stochastic Analysis, Variations, Category Theory, Optimization & Numerical Analysis.
+- **01.2 Logic** *(Complete — 24 chapters, 10 interactive models, 72 catalog entries, 30 timeline events, 12 schools, 120 glossary terms, 36 quiz items)* — Propositional, Predicate, Boolean & Higher-Order Logic, Algebraic & Modal/Deontic Logic, Lambda Calculus, SAT/SMT & Dependent Types, Set Theory, Forcing, Ordinal Analysis, Reverse Math, Fuzzy/AGM & Argumentation.
 - **01.3 Computer Science** *(Complete — 24 chapters, 10 interactive models, 72 catalog entries, 34 timeline events, 12 paradigms, 177 glossary terms, 40 quiz items)* — Theory of Computation, Algorithms & Data Structures, Systems & Architecture, Databases & Distributed Systems, Artificial Intelligence & ML, Security & Cryptography, Human–Computer Interaction.
-- **01.4 Statistics** *(Complete — 12 chapters, 4 interactive models, 26 catalog entries, 18 timeline events, 8 schools, 72 glossary terms, 24 quiz items)* — Probability Theory, Descriptive Statistics, Frequentist & Bayesian Inference, Regression & Multivariate Models, Causal Inference, Experimental Design.
-- **01.5 Complex Systems & Information Theory** *(Complete — 12 chapters, 4 interactive models, 22 catalog entries, 18 timeline events, 8 schools, 72 glossary terms, 24 quiz items)* — Information Theory, Systems Theory & Emergence, Cybernetics & Feedback Control, Chaos & Nonlinear Dynamics, Network Science.
+- **01.4 Statistics** *(Complete — 24 chapters, 10 interactive models, 72 catalog entries, 30 timeline events, 12 schools, 120 glossary terms, 36 quiz items)* — Probability, Descriptive Stats, Frequentist/Bayesian/HMC/VI, Decision Theory, Hierarchical, Multivariate & High-Dimensional, Nonparametrics, Survival, Spatial, Sequential, Double ML, Extreme Value, Bandits & Conformal Prediction.
+- **01.5 Complex Systems & Information Theory** *(Complete — 24 chapters, 10 interactive models, 72 catalog entries, 30 timeline events, 12 schools, 120 glossary terms, 36 quiz items)* — Information Theory & Geometry, LDPC/Polar/ANS Coding, Landauer Physics, Systems Archetypes, Bifurcations & RG Scaling, Percolation & Ising, Swarms, Evolutionary Games, Kuramoto Sync, Network Resilience, LQR/MPC & Governance.
 
 ---
 
@@ -64,7 +64,7 @@ To prevent duplicate silos:
 
 ## Current Status
 - **23 of 23** disciplines complete (**All 4 Pillars Complete**: Formal Sciences 5/5, Natural & Applied Sciences 7/7, Social Sciences & History 7/7, Humanities & The Arts 4/4).
-- **307 total chapters**, **104 interactive models**, **555 reference catalog entries**, **441 timeline events**, **192 schools/paradigms**, **1,829 glossary terms**, and **587 quiz items**.
+- **355 total chapters**, **128 interactive models**, **737 reference catalog entries**, **489 timeline events**, **208 schools/paradigms**, **2,022 glossary terms**, and **635 quiz items**.
 
 ## Build Order
 Build from foundational dependencies upward so later modules can cross-reference verified roots:

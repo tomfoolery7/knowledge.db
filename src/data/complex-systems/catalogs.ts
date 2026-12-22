@@ -1,6 +1,11 @@
 import type { ReferenceCatalog } from '../types';
+import {
+  CSYS_EXTRA_ARCHETYPES,
+  CSYS_EXTRA_LAWS,
+  CSYS_EXTRA_MODELS,
+} from './catalogsExtra';
 
-export const CSYS_CATALOGS: ReferenceCatalog[] = [
+const BASE_CSYS_CATALOGS: ReferenceCatalog[] = [
   {
     id: 'laws',
     label: 'Laws & Bounds',
@@ -233,4 +238,10 @@ export const CSYS_CATALOGS: ReferenceCatalog[] = [
       },
     ],
   },
+];
+
+export const CSYS_CATALOGS: ReferenceCatalog[] = [
+  { ...BASE_CSYS_CATALOGS[0], entries: [...BASE_CSYS_CATALOGS[0].entries, ...CSYS_EXTRA_LAWS] },
+  { ...BASE_CSYS_CATALOGS[1], entries: [...BASE_CSYS_CATALOGS[1].entries, ...CSYS_EXTRA_ARCHETYPES] },
+  { ...BASE_CSYS_CATALOGS[2], entries: [...BASE_CSYS_CATALOGS[2].entries, ...CSYS_EXTRA_MODELS] },
 ];

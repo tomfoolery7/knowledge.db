@@ -1,6 +1,11 @@
+import {
+  LOGIC_EXTRA_PARADOXES,
+  LOGIC_EXTRA_RULES,
+  LOGIC_EXTRA_SYSTEMS,
+} from './catalogsExtra';
 import type { ReferenceCatalog } from '../types';
 
-export const LOGIC_CATALOGS: ReferenceCatalog[] = [
+const BASE_LOGIC_CATALOGS: ReferenceCatalog[] = [
   {
     id: 'rules',
     label: 'Inference Rules',
@@ -402,3 +407,17 @@ export const LOGIC_CATALOGS: ReferenceCatalog[] = [
     ],
   },
 ];
+
+export const LOGIC_CATALOGS: ReferenceCatalog[] = BASE_LOGIC_CATALOGS.map((cat) => {
+  if (cat.id === 'rules') {
+    return { ...cat, entries: [...cat.entries, ...LOGIC_EXTRA_RULES] };
+  }
+  if (cat.id === 'paradoxes') {
+    return { ...cat, entries: [...cat.entries, ...LOGIC_EXTRA_PARADOXES] };
+  }
+  if (cat.id === 'systems') {
+    return { ...cat, entries: [...cat.entries, ...LOGIC_EXTRA_SYSTEMS] };
+  }
+  return cat;
+});
+

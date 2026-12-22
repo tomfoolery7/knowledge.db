@@ -1,6 +1,11 @@
 import type { ReferenceCatalog } from '../types';
+import {
+  STATS_EXTRA_DISTRIBUTIONS,
+  STATS_EXTRA_PITFALLS,
+  STATS_EXTRA_TESTS,
+} from './catalogsExtra';
 
-export const STATS_CATALOGS: ReferenceCatalog[] = [
+const BASE_STATS_CATALOGS: ReferenceCatalog[] = [
   {
     id: 'distributions',
     label: 'Probability Distributions',
@@ -269,4 +274,10 @@ export const STATS_CATALOGS: ReferenceCatalog[] = [
       },
     ],
   },
+];
+
+export const STATS_CATALOGS: ReferenceCatalog[] = [
+  { ...BASE_STATS_CATALOGS[0], entries: [...BASE_STATS_CATALOGS[0].entries, ...STATS_EXTRA_DISTRIBUTIONS] },
+  { ...BASE_STATS_CATALOGS[1], entries: [...BASE_STATS_CATALOGS[1].entries, ...STATS_EXTRA_TESTS] },
+  { ...BASE_STATS_CATALOGS[2], entries: [...BASE_STATS_CATALOGS[2].entries, ...STATS_EXTRA_PITFALLS] },
 ];

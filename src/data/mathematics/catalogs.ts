@@ -1,6 +1,11 @@
+import {
+  MATH_EXTRA_CONSTANTS,
+  MATH_EXTRA_STRUCTURES,
+  MATH_EXTRA_THEOREMS,
+} from './catalogsExtra';
 import type { ReferenceCatalog } from '../types';
 
-export const MATH_CATALOGS: ReferenceCatalog[] = [
+const BASE_MATH_CATALOGS: ReferenceCatalog[] = [
   {
     id: 'theorems',
     label: 'Theorems & Identities',
@@ -324,3 +329,17 @@ export const MATH_CATALOGS: ReferenceCatalog[] = [
     ],
   },
 ];
+
+export const MATH_CATALOGS: ReferenceCatalog[] = BASE_MATH_CATALOGS.map((cat) => {
+  if (cat.id === 'theorems') {
+    return { ...cat, entries: [...cat.entries, ...MATH_EXTRA_THEOREMS] };
+  }
+  if (cat.id === 'structures') {
+    return { ...cat, entries: [...cat.entries, ...MATH_EXTRA_STRUCTURES] };
+  }
+  if (cat.id === 'constants') {
+    return { ...cat, entries: [...cat.entries, ...MATH_EXTRA_CONSTANTS] };
+  }
+  return cat;
+});
+
