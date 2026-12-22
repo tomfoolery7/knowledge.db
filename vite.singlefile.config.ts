@@ -122,10 +122,15 @@ export default defineConfig({
       '@': path.resolve(__dirname, '.'),
     },
   },
+  define: {
+    'import.meta.url': '""',
+    'import.meta.resolve': 'undefined',
+  },
   build: {
     outDir: 'dist-offline',
     emptyOutDir: true,
     cssCodeSplit: false,
+    modulePreload: false,
     assetsInlineLimit: 100 * 1024 * 1024,
     rollupOptions: {
       output: {

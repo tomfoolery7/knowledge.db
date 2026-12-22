@@ -1,20 +1,38 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# knowledge.db
 
-# Run and deploy your AI Studio app
+A minimalist, monochromatic, fully client-side encyclopedia and interactive atlas mapping human knowledge across four interconnected pillars and 23 disciplines.
 
-This contains everything you need to run your app locally.
+## Coverage
 
-View your app in AI Studio: https://ai.studio/apps/ec6457cf-9155-4c75-b374-43c8440dc633
+- **01. Formal Sciences (5):** Mathematics, Logic, Computer Science, Statistics, Complex Systems & Information Theory
+- **02. Natural & Applied Sciences (7):** Physics, Chemistry, Biology, Earth & Space Sciences, Engineering & Technology, Medicine & Health Sciences, Environmental & Agricultural Science
+- **03. Social Sciences & History (7):** Psychology, History, Economics, Sociology & Anthropology, Political Science & Law, Geography & Spatial Sciences, Business, Management & Finance
+- **04. Humanities & The Arts (4):** Philosophy, Literature, Linguistics & Media, The Arts, Religion & Mythology
+
+Total: **307 chapters**, **104 interactive SVG models**, **555 catalog entries**, **441 timeline events**, **192 schools/paradigms**, **1,829 glossary terms**, and **587 quiz items**.
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js (or Bun, used in GitHub Pages CI)
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Start the development server:
    `npm run dev`
+
+No API keys or backend server are required.
+
+## Scripts
+
+- `npm run dev` — Start the Vite dev server on port 3000
+- `npm run lint` — Run TypeScript type-checking (`tsc --noEmit`)
+- `npm run validate` — Verify taxonomy DAG integrity, manifest parity, foreign keys, and KaTeX syntax across all 23 modules
+- `npm run build:offline` — Build the self-contained single-file bundle at `public/knowledge-db-offline.html`
+- `npm run build` — Build the offline bundle and the code-split production site in `dist/`
+- `npm run preview` — Preview the production build locally
+- `npm run clean` — Remove build outputs (`dist/`, `dist-offline/`, `public/knowledge-db-offline.html`)
+
+## Project Docs
+
+- [`SCOPE.md`](./SCOPE.md) — Discipline map, pillar structure, and content counts
+- [`STANDARDS.md`](./STANDARDS.md) — Architecture, design, content, and verification rules
