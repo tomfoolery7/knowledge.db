@@ -129,6 +129,7 @@ export function DisciplineModuleShell({
         <ChapterView
           chapters={module.chapters}
           models={module.models}
+          glossary={module.glossary}
           chapter={activeChapter}
           isRead={readIds.includes(activeChapter.id)}
           isBookmarked={bookmarkedIds.includes(activeChapter.id)}

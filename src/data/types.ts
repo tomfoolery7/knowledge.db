@@ -66,6 +66,28 @@ export interface ThinkerRef {
   contribution: string;
 }
 
+export interface ChapterWorkedExample {
+  title: string;
+  setup: string;
+  steps: string[];
+  result: string;
+}
+
+export interface ChapterGuide {
+  /** Plain-language zero-prerequisite entry point for someone starting from scratch. */
+  fromScratch: string[];
+  /** Concrete everyday mental model or analogy bridging intuition to the formal concept. */
+  analogy: string;
+  /** Step-by-step worked example demonstrating the idea, method, or proof in action. */
+  workedExample: ChapterWorkedExample;
+  /** Full-depth nuance: formal derivation sketches, edge cases, limitations, or open debates. */
+  deepDive: string[];
+  /** Common misconception or trap beginners and practitioners alike hit. */
+  commonPitfall: string;
+  /** Unresolved question, boundary, or cross-disciplinary link worth exploring. */
+  frontier?: string;
+}
+
 export interface Chapter {
   id: string;
   number: string;
@@ -78,6 +100,7 @@ export interface Chapter {
   readTime: string;
   relatedModel?: string;
   sections: ChapterSection[];
+  guide?: ChapterGuide;
   thinkers: ThinkerRef[];
   coreTerms: string[];
   takeaways: string[];

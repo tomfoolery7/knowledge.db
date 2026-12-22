@@ -193,6 +193,27 @@ async function main() {
       }
       ch.takeaways.forEach((t, idx) => checkMath(`chapter/${ch.id}/takeaway${idx}`, t));
       ch.thinkers.forEach((t) => checkMath(`chapter/${ch.id}/thinker/${t.name}`, t.contribution));
+      if (ch.guide) {
+        if (!ch.guide.fromScratch.length) {
+          errors.push(`[${key}] Chapter "${ch.id}" guide.fromScratch is empty`);
+        }
+        ch.guide.fromScratch.forEach((p, idx) => checkMath(`chapter/${ch.id}/guide.fromScratch${idx}`, p));
+        checkMath(`chapter/${ch.id}/guide.analogy`, ch.guide.analogy);
+        checkMath(`chapter/${ch.id}/guide.workedExample.title`, ch.guide.workedExample.title);
+        checkMath(`chapter/${ch.id}/guide.workedExample.setup`, ch.guide.workedExample.setup);
+        ch.guide.workedExample.steps.forEach((s, idx) =>
+          checkMath(`chapter/${ch.id}/guide.workedExample.step${idx}`, s)
+        );
+        checkMath(`chapter/${ch.id}/guide.workedExample.result`, ch.guide.workedExample.result);
+        if (!ch.guide.deepDive.length) {
+          errors.push(`[${key}] Chapter "${ch.id}" guide.deepDive is empty`);
+        }
+        ch.guide.deepDive.forEach((p, idx) => checkMath(`chapter/${ch.id}/guide.deepDive${idx}`, p));
+        checkMath(`chapter/${ch.id}/guide.commonPitfall`, ch.guide.commonPitfall);
+        if (ch.guide.frontier) {
+          checkMath(`chapter/${ch.id}/guide.frontier`, ch.guide.frontier);
+        }
+      }
     }
     for (const cat of mod.catalogs) {
       for (const entry of cat.entries) {
