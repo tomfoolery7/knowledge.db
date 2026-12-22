@@ -61,7 +61,7 @@ export const LOGIC_GUIDES: ChapterGuideMap = {
       steps: [
         'Read the first formula left to right: "For every person $x$, there exists some person $y$ (possibly a different $y$ for each $x$) such that $x$ loves $y$." Everyone loves somebody.',
         'Read the second left to right: "There exists one specific person $y$ such that for every person $x$, $x$ loves $y$." There is a single universally beloved person.',
-        'Construct a countermodel: Alice loves Bob and Bob loves Alice (two-person world). The first formula is TRUE (each has someone they love), while nobody is loved by *both*—wait, if self-love is false, neither is loved by everyone! So the second formula is FALSE.',
+        'Construct a countermodel: Alice loves Bob and Bob loves Alice (two-person world). The first formula is TRUE (each has someone they love), while nobody is loved by *both*—wait, if self-love is false, neither is loved by everyone. So the second formula is FALSE.',
         'Notice the one-way implication: $\\exists y \\forall x\\, R(x,y) \\models \\forall x \\exists y\\, R(x,y)$, never the reverse.'
       ],
       result: 'Swapping $\\forall$ and $\\exists$ flips meaning dramatically—the exact distinction separating pointwise continuity from uniform continuity in analysis.'
@@ -148,7 +148,7 @@ export const LOGIC_GUIDES: ChapterGuideMap = {
   'log-07': {
     fromScratch: [
       'Set theory is the universal filing cabinet of mathematics: almost every object—numbers, shapes, functions, graphs—can be defined as a collection (set) of elements. Two sets are equal if they contain the exact same members.',
-      'Around 1874 Georg Cantor proved a shocking fact: infinities come in *different sizes*. You can pair up all counting numbers $\\{1,2,3,\\dots\\}$ with all fractions $\\mathbb{Q}$ (same infinite size), yet the real numbers $\\mathbb{R}$ are strictly *more* numerous—no list can ever hold them all.'
+      'Around 1874 Georg Cantor proved a counterintuitive fact: infinities come in *different sizes*. You can pair up all counting numbers $\\{1,2,3,\\dots\\}$ with all fractions $\\mathbb{Q}$ (same infinite size), yet the real numbers $\\mathbb{R}$ are strictly *more* numerous—no list can ever hold them all.'
     ],
     analogy: 'Think of Hilbert’s Hotel with infinitely many rooms, all full. One new guest arrives? Shift every guest from room $n$ to room $n+1$. Infinitely many arrive? Shift every guest to room $2n$—leaving infinitely many odd rooms open. Yet even Hilbert’s Hotel cannot check in every real number between 0 and 1.',
     workedExample: {
@@ -205,7 +205,7 @@ export const LOGIC_GUIDES: ChapterGuideMap = {
       steps: [
         'Suppose $S$ proves $G$. Then there actually exists a proof-code $p$ proving $G$, so $S$ can verify $\\mathrm{Proof}_S(p, \\ulcorner G \\urcorner)$ and prove $\\neg G$—making $S$ inconsistent.',
         'Therefore, assuming $S$ is **consistent**, $S$ *cannot* prove $G$.',
-        'Because $S$ cannot prove $G$, there truly is no proof-code $p$ of $G$—meaning $G$ is actually **TRUE** in standard arithmetic $\\mathbb{N}$!',
+        'Because $S$ cannot prove $G$, there truly is no proof-code $p$ of $G$—meaning $G$ is actually **TRUE** in standard arithmetic $\\mathbb{N}$.',
         'Adding $G$ as a new axiom yields a stronger system $S + G$—which simply produces its own brand-new unprovable true sentence $G_2$.'
       ],
       result: 'No consistent, computably enumerable axiom system capable of basic arithmetic can ever prove all true sentences of arithmetic (First Theorem), nor prove its own consistency $\\mathrm{Con}(S)$ (Second Theorem).'
@@ -229,7 +229,7 @@ export const LOGIC_GUIDES: ChapterGuideMap = {
       steps: [
         'Consider the number $x = \\sqrt{2}^{\\sqrt{2}}$. By classical Law of Excluded Middle, either $x$ is rational or $x$ is irrational.',
         'If $x$ is rational, pick $a = b = \\sqrt{2}$. Done.',
-        'If $x$ is irrational, pick $a = x$ and $b = \\sqrt{2}$. Then $a^b = (\\sqrt{2}^{\\sqrt{2}})^{\\sqrt{2}} = \\sqrt{2}^2 = 2$, which is rational! Done.',
+        'If $x$ is irrational, pick $a = x$ and $b = \\sqrt{2}$. Then $a^b = (\\sqrt{2}^{\\sqrt{2}})^{\\sqrt{2}} = \\sqrt{2}^2 = 2$, which is rational. Done.',
         'Notice the non-constructive gap: this classical proof establishes *existence* without telling you *which* of the two pairs actually works (Gelfond–Schneider later proved $\\sqrt{2}^{\\sqrt{2}}$ is transcendental).'
       ],
       result: 'Intuitionistic logic rejects non-constructive shortcuts so every proved $\\exists x\\,P(x)$ carries an explicit algorithm producing $x$.'
@@ -252,7 +252,7 @@ export const LOGIC_GUIDES: ChapterGuideMap = {
       setup: 'Evaluate Nelson Goodman’s "grue" paradox: define *grue* as "green if observed before year 3000, and blue otherwise."',
       steps: [
         'Every emerald observed so far (before year 3000) is green—confirming the hypothesis "All emeralds are green."',
-        'Wait: every emerald observed so far was also observed before year 3000 and is green—so every single one is *also* **grue**!',
+        'Wait: every emerald observed so far was also observed before year 3000 and is green—so every single one is *also* **grue**.',
         'Both hypotheses match 100% of past data identically, yet they predict opposite colors for an emerald dug up in year 3001.',
         'Simple rule-counting ("more matching instances = more probable") cannot tell them apart without a *prior preference* for simpler, natural, projectible predicates (Occam’s razor / Solomonoff induction).'
       ],

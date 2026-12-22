@@ -66,7 +66,7 @@ export function DisciplineView({
             <h2 className="text-lg font-semibold text-[#EFEFEF] border-b border-[#1E1E1E] pb-3">
               Core Concepts
             </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1E1E1E] border border-[#1E1E1E]">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1E1E1E] border border-[#1E1E1E] rounded-lg overflow-hidden">
               {discipline.canonicalConcepts.map((concept) => (
                 <li key={concept} className="bg-[#0A0A0A] px-4 py-3 text-sm text-[#CFCFCF]">
                   {concept}

@@ -374,7 +374,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setReloadTick((n) => n + 1)}
-              className="px-4 py-2 text-xs font-medium bg-[#EFEFEF] text-[#080808] hover:bg-white transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-md text-xs font-medium bg-[#EFEFEF] text-[#080808] hover:bg-white transition-colors cursor-pointer"
             >
               Retry
             </button>
@@ -393,6 +393,7 @@ export default function App() {
             onBackToKnowledge={() => navigate('home')}
             onSelectSection={(section) => openModuleTarget(activeDisciplineId, section)}
             onOpenChapter={(chapterId) => openModuleTarget(activeDisciplineId, 'chapter', chapterId)}
+            onOpenDiscipline={openDiscipline}
             onSelectModel={handleSelectModel}
             onToggleRead={toggleRead}
             onToggleBookmark={toggleBookmark}

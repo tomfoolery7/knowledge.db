@@ -120,7 +120,7 @@ export const ECONOMICS_GUIDES: ChapterGuideMap = {
   'econ-05': {
     fromScratch: [
       'Whenever your best choice depends on what *other* smart players choose—pricing a competitor\'s flight, bidding in an auction, negotiating a treaty, or merging onto a highway—you are inside *game theory*. A *Nash equilibrium* is a resting point where nobody can improve their own outcome by changing **only their own** strategy given what everyone else is doing.',
-      'Crucially, Nash equilibrium does NOT always mean the best outcome for everyone! In the classic Prisoner\'s Dilemma, both suspects betray each other because betraying pays better no matter what the partner picks—trapping both in a worse jail sentence than if they had quietly stayed silent. *Mechanism design* ("reverse game theory") flips the script: instead of analyzing fixed rules, you design auction, matching, or voting rules so self-interested players voluntarily reveal the truth and cooperate.',
+      'Crucially, Nash equilibrium does NOT always mean the best outcome for everyone. In the classic Prisoner\'s Dilemma, both suspects betray each other because betraying pays better no matter what the partner picks—trapping both in a worse jail sentence than if they had quietly stayed silent. *Mechanism design* ("reverse game theory") flips the script: instead of analyzing fixed rules, you design auction, matching, or voting rules so self-interested players voluntarily reveal the truth and cooperate.',
     ],
     analogy:
       'Driving on the right side of the road is a Nash equilibrium: even if you prefer the left, switching lanes alone in oncoming traffic guarantees disaster—nobody gains by deviating solo.',
@@ -129,9 +129,9 @@ export const ECONOMICS_GUIDES: ChapterGuideMap = {
       setup:
         'You truly value a rare painting at \\$1,000. In a sealed-bid second-price auction, the highest bidder wins but pays only the **second-highest** bid.',
       steps: [
-        'Test underbidding (say \\$800): you never save money when you already win (since price depends on the *other* bidder!), and if someone bids \\$900, you lose a painting worth \\$1,000 to you.',
+        'Test underbidding (say \\$800): you never save money when you already win (since price depends on the *other* bidder), and if someone bids \\$900, you lose a painting worth \\$1,000 to you.',
         'Test overbidding (say \\$1,200): if the runner-up bids \\$1,100, you "win" at \\$1,100 for a painting worth only \\$1,000—losing \\$100.',
-        'Check bidding true value (\\$1,000): you win every time the highest rival bids below \\$1,000 (profiting!) and lose every time the rival bids above \\$1,000 (avoiding overpayment).',
+        'Check bidding true value (\\$1,000): you win every time the highest rival bids below \\$1,000 (profiting) and lose every time the rival bids above \\$1,000 (avoiding overpayment).',
       ],
       result:
         'Bidding your exact true value is a *dominant strategy*—no guessing rivals\' psychology required—demonstrating incentive compatibility in mechanism design.',
@@ -184,7 +184,7 @@ export const ECONOMICS_GUIDES: ChapterGuideMap = {
     workedExample: {
       title: 'Separating real growth from nominal inflation illusion',
       setup:
-        'An economy produces 100 loaves of bread at \\$2 each in Year 1 ($\\$200$ GDP), and 102 loaves at \\$3 each in Year 2 ($\\$306$ GDP). A headline cheers "GDP surged 53%!"',
+        'An economy produces 100 loaves of bread at \\$2 each in Year 1 ($\\$200$ GDP), and 102 loaves at \\$3 each in Year 2 ($\\$306$ GDP). A headline cheers "GDP surged 53%."',
       steps: [
         'Nominal GDP (using current prices) jumped from \\$200 to \\$306 (+53%).',
         'Real GDP holds prices constant at Year 1\'s \\$2 base: Year 2 real output $= 102 \\times \\$2 = \\$204$.',
@@ -224,7 +224,7 @@ export const ECONOMICS_GUIDES: ChapterGuideMap = {
         'Central banks aim for low, steady positive inflation (typically ~2%) rather than literal zero because deflation raises real debts and triggers downward demand spirals.',
     },
     deepDive: [
-      'The Quantity Theory identity ($MV = PY$) highlights that velocity ($V$, turnover rate of money) fluctuates wildly during financial panics—breaking any naive one-to-one rule linking central-bank base money to immediate inflation (as post-2008 quantitative easing demonstrated). Expectations sit at the core of the modern Phillips Curve: $\\pi_t = \\pi_t^e - \\alpha(u_t - u^*) + \\nu_t$, distinguishing demand-pull overheating from cost-push supply shocks ($\\nu_t$, like oil embargoes) that produce painful *stagflation*.',
+      'The Quantity Theory identity ($MV = PY$) highlights that velocity ($V$, turnover rate of money) fluctuates sharply during financial panics—breaking any naive one-to-one rule linking central-bank base money to immediate inflation (as post-2008 quantitative easing demonstrated). Expectations sit at the core of the modern Phillips Curve: $\\pi_t = \\pi_t^e - \\alpha(u_t - u^*) + \\nu_t$, distinguishing demand-pull overheating from cost-push supply shocks ($\\nu_t$, like oil embargoes) that produce painful *stagflation*.',
       'Banking remains inherently fragile due to *maturity transformation*: borrowing short-term liquid deposits payable on demand while lending long-term illiquid mortgages. Under Diamond–Dybvig run dynamics, even a *solvent* bank can collapse if depositors fear everyone else will withdraw first—explaining deposit insurance and central-bank lender-of-last-resort backstops.',
     ],
     commonPitfall:
@@ -263,7 +263,7 @@ export const ECONOMICS_GUIDES: ChapterGuideMap = {
   },
   'econ-10': {
     fromScratch: [
-      'Countries trade for the same reason neighbors specialize: nobody wants to sew their own shoes, grow their own coffee, and assemble their own laptop. The surprising insight—*comparative advantage* (David Ricardo)—shows trade benefits **both** nations even if Country A is faster and cheaper at making *everything*! What matters is not absolute speed, but who gives up *less of the other good* (lower opportunity cost) per unit produced.',
+      'Countries trade for the same reason neighbors specialize: nobody wants to sew their own shoes, grow their own coffee, and assemble their own laptop. The surprising insight—*comparative advantage* (David Ricardo)—shows trade benefits **both** nations even if Country A is faster and cheaper at making *everything*. What matters is not absolute speed, but who gives up *less of the other good* (lower opportunity cost) per unit produced.',
       'Exchange rates are simply the price of one nation\'s currency measured in another\'s—shifting continuously with trade demand, tourism, inflation gaps, and cross-border interest rates. Trade grows total global pie size, yet its gains are **never** split evenly automatically: consumers get cheaper goods while specific concentrated factory towns can suffer sudden job losses requiring real transition support.',
     ],
     analogy:
@@ -271,7 +271,7 @@ export const ECONOMICS_GUIDES: ChapterGuideMap = {
     workedExample: {
       title: 'Proving comparative advantage when one side beats the other at both tasks',
       setup:
-        'Country A produces 10 cloth OR 10 wine per worker-day. Country B produces 2 cloth OR 6 wine per worker-day. Country A has *absolute advantage* in both!',
+        'Country A produces 10 cloth OR 10 wine per worker-day. Country B produces 2 cloth OR 6 wine per worker-day. Country A has *absolute advantage* in both.',
       steps: [
         'Compute opportunity cost of 1 cloth: Country A gives up $10/10 = 1.0$ wine; Country B gives up $6/2 = 3.0$ wine.',
         'Compute opportunity cost of 1 wine: Country A gives up $1.0$ cloth; Country B gives up $2/6 = 0.33$ cloth.',
@@ -302,8 +302,8 @@ export const ECONOMICS_GUIDES: ChapterGuideMap = {
       setup:
         'State T raises its minimum wage; neighboring State C does not. Average fast-food jobs per store move from 20 to 21 in State T, and from 22 to 24 in State C.',
       steps: [
-        'Naive before-after in State T: $+1$ job (could just be a booming summer season!).',
-        'Naive cross-state comparison afterward: $21 - 24 = -3$ jobs (ignores State C always had bigger stores!).',
+        'Naive before-after in State T: $+1$ job (could just be a booming summer season).',
+        'Naive cross-state comparison afterward: $21 - 24 = -3$ jobs (ignores State C always had bigger stores).',
         'Compute DiD: $(21 - 20) - (24 - 22) = (+1) - (+2) = -1$ job per store.',
         'Audit the *parallel trends* assumption: ask whether State T and C would have risen by the same $+2$ trend absent the wage hike.',
       ],
@@ -333,8 +333,8 @@ export const ECONOMICS_GUIDES: ChapterGuideMap = {
       steps: [
         'In standard exponential discounting ($\\delta^t$), a 1-day gap shrinks value by the exact same ratio whether it happens today or next year—preferences never flip.',
         'In quasi-hyperbolic ($\\beta$–$\\delta$) discounting, every future reward gets slapped with an extra immediacy penalty $\\beta < 1$ (say $\\beta = 0.7$).',
-        'Check today vs. tomorrow: $100 > 0.7 \\times 105 = 73.5$ (grab cash now!).',
-        'Check Day 365 vs. Day 366: both sit inside the future, so $\\beta$ cancels out—leaving $105 > 100$ (plan patiently for later!).',
+        'Check today vs. tomorrow: $100 > 0.7 \\times 105 = 73.5$ (grab cash now).',
+        'Check Day 365 vs. Day 366: both sit inside the future, so $\\beta$ cancels out—leaving $105 > 100$ (plan patiently for later).',
       ],
       result:
         'Present bias explains why people simultaneously buy gym memberships for next month and hit snooze every single morning—driving demand for commitment devices.',

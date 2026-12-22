@@ -147,7 +147,7 @@ export function StackDiagram({ onOpenDiscipline, showFullPageHeader = false }: S
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-9 border border-[#222222] bg-[#0B0B0B] p-4 sm:p-6 overflow-x-auto">
+        <div className="lg:col-span-9 border border-[#222222] rounded-lg bg-[#0B0B0B] p-4 sm:p-6 overflow-x-auto">
           <svg
             viewBox={`0 0 ${svgWidth} ${svgHeight}`}
             className="w-full min-w-[780px] h-auto"
@@ -262,6 +262,8 @@ export function StackDiagram({ onOpenDiscipline, showFullPageHeader = false }: S
                     y={node.y}
                     width={node.w}
                     height={node.h}
+                    rx={6}
+                    ry={6}
                     fill={fill}
                     stroke={stroke}
                     strokeWidth={isSelected || node.complete ? '1.35' : '1'}
@@ -295,7 +297,7 @@ export function StackDiagram({ onOpenDiscipline, showFullPageHeader = false }: S
         </div>
 
         {/* Titles-Only Inspector */}
-        <div className="lg:col-span-3 border border-[#222222] bg-[#0B0B0B] p-6 space-y-6">
+        <div className="lg:col-span-3 border border-[#222222] rounded-lg bg-[#0B0B0B] p-6 space-y-6">
           <div className="pb-4 border-b border-[#1E1E1E] space-y-1.5">
             <div className="flex items-center justify-between text-xs text-[#858585] tabular-nums">
               <span>{active.code} · {activePillar?.title}</span>
@@ -357,7 +359,7 @@ export function StackDiagram({ onOpenDiscipline, showFullPageHeader = false }: S
           <button
             type="button"
             onClick={() => onOpenDiscipline(active.id)}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium bg-[#EFEFEF] text-[#080808] hover:bg-white transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs font-medium bg-[#EFEFEF] text-[#080808] hover:bg-white transition-colors cursor-pointer"
           >
             <span>Open {active.name}</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

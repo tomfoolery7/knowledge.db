@@ -44,6 +44,7 @@
   :focus-visible {
     outline: 1px solid #EFEFEF;
     outline-offset: 2px;
+    border-radius: 4px;
   }
 
   input[type="range"].mono-slider {
@@ -90,6 +91,7 @@
   }
   ::-webkit-scrollbar-thumb {
     background: #242424;
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #3A3A3A;
@@ -121,8 +123,8 @@
   display: block;
   margin: 0.9rem 0;
   padding: 0.85rem 1rem;
-  border-top: 1px solid #1E1E1E;
-  border-bottom: 1px solid #1E1E1E;
+  border: 1px solid #1E1E1E;
+  border-radius: 8px;
   background-color: #0B0B0B;
   overflow-x: auto;
   overflow-y: hidden;

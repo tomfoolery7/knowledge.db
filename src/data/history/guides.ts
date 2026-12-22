@@ -4,7 +4,7 @@ export const HISTORY_GUIDES: ChapterGuideMap = {
   'hist-01': {
     fromScratch: [
       'History is not simply a memorized list of kings and battle dates; it is the disciplined reconstruction of the human past from surviving evidence. Historians separate *primary sources* (eyewitness letters, tax ledgers, pottery shards, treaties, oral traditions created during the era studied) from *secondary sources* (later books and analyses interpreting those artifacts). Because nobody leaves behind an unbiased camera recording of the past, every source has a perspective, an audience, and silences.',
-      'Historiography is the "history of history"—asking why two honest historians reading the exact same documents can write wildly different books. Shifts in method (from focusing only on rulers and wars to tracking wages, peasant diaries, disease, and climate) continually reshape which past voices become visible.',
+      'Historiography is the "history of history"—asking why two honest historians reading the exact same documents can write widely different books. Shifts in method (from focusing only on rulers and wars to tracking wages, peasant diaries, disease, and climate) continually reshape which past voices become visible.',
     ],
     analogy:
       'Think of a historian as a detective reconstructing an entire banquet from a handful of torn menus, three grease-stained receipts, and one guest\'s angry letter written ten years later.',
@@ -322,7 +322,7 @@ export const HISTORY_GUIDES: ChapterGuideMap = {
   },
   'hist-10': {
     fromScratch: [
-      'Eric Hobsbawm called 1914–1991 the "Short Twentieth Century"—an era of shocking extremes where scientific progress cured plagues and split the atom while industrial warfare, totalitarian regimes, and genocides killed more civilians than any century before. World War I (1914–1918) smashed centuries-old multi-ethnic empires (Ottoman, Austro-Hungarian, Russian, German) using machine guns, poison gas, and trench attrition.',
+      'Eric Hobsbawm called 1914–1991 the "Short Twentieth Century"—an era of stark extremes where scientific progress cured plagues and split the atom while industrial warfare, totalitarian regimes, and genocides killed more civilians than any century before. World War I (1914–1918) smashed centuries-old multi-ethnic empires (Ottoman, Austro-Hungarian, Russian, German) using machine guns, poison gas, and trench attrition.',
       'Economic devastation in the 1930s Great Depression destroyed faith in liberal democracy across much of Europe, fueling fascism (Nazism in Germany, Mussolini in Italy) and empowering Stalinist totalitarianism in the Soviet Union. World War II (1939–1945) claimed roughly 70–85 million lives, culminating in the systematic industrial murder of six million Jews and millions of others in the Holocaust and the atomic bombings of Hiroshima and Nagasaki.',
     ],
     analogy:

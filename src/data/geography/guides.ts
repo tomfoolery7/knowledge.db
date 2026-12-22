@@ -14,7 +14,7 @@ export const GEOGRAPHY_GUIDES: ChapterGuideMap = {
         'A city records average income in 100 tiny neighborhood blocks—showing stark rich-and-poor pockets—and then re-averages the *exact same citizens* into 4 giant quadrants, where every quadrant looks comfortably middle-class.',
       steps: [
         'Recognize the *Modifiable Areal Unit Problem (MAUP)*: spatial statistics change depending on both *scale* (grid size) and *zoning* (where lines are drawn).',
-        'Notice the scale effect: averaging larger polygons smooths away real extremes (hidden poverty pockets disappear!).',
+        'Notice the scale effect: averaging larger polygons smooths away real extremes (hidden poverty pockets disappear).',
         'Notice the zoning effect: the exact same mechanism powers partisan gerrymandering—shifting lines a mile left turns a 55–45 minority into a majority.',
         'Fix the analysis: test patterns at multiple resolutions, map raw point densities where possible, and inspect *Local Moran\'s I* clusters.',
       ],
@@ -90,8 +90,8 @@ export const GEOGRAPHY_GUIDES: ChapterGuideMap = {
   },
   'geo-04': {
     fromScratch: [
-      'Every flat world map **lies**—mathematically, you cannot peel a round orange and press it flat onto a table without ripping, stretching, or squashing it! That mathematical fact forces every map projection to choose a tradeoff among four properties: *shape* (conformal), *area* (equal-area), *distance*, or *direction*.',
-      'The famous *Mercator projection* keeps compass angles exact (brilliant for 16th-century sailors!), yet wildly inflates polar landmasses—making Greenland look roughly the size of Africa when Africa is actually **14 times larger**! Smart cartography matches projection and visual design honestly to the map\'s exact job.',
+      'Every flat world map **lies**—mathematically, you cannot peel a round orange and press it flat onto a table without ripping, stretching, or squashing it. That mathematical fact forces every map projection to choose a tradeoff among four properties: *shape* (conformal), *area* (equal-area), *distance*, or *direction*.',
+      'The famous *Mercator projection* keeps compass angles exact (brilliant for 16th-century sailors), yet greatly inflates polar landmasses—making Greenland look roughly the size of Africa when Africa is actually **14 times larger**. Smart cartography matches projection and visual design honestly to the map\'s exact job.',
     ],
     analogy:
       'Flattening a globe onto paper is like trying to iron a basketball completely smooth: you can keep either one corner neat, the stripes straight, or the rubber area accurate—never all three everywhere at once.',
@@ -102,7 +102,7 @@ export const GEOGRAPHY_GUIDES: ChapterGuideMap = {
       steps: [
         'Reject Mercator: inflated Russia/Canada visually scream far louder than compact equatorial nations.',
         'Pick an *equal-area* (or compromise) projection such as Equal Earth or Mollweide so visual ink area matches true square kilometers.',
-        'Normalize raw counts! Never shade raw *totals* (total panels or total COVID cases)—that just accidentally redraws a *population map*! Divide by households, residents, or kWh (*per capita* or percentage).',
+        'Normalize raw counts. Never shade raw *totals* (total panels or total COVID cases)—that just accidentally redraws a *population map*. Divide by households, residents, or kWh (*per capita* or percentage).',
         'Pick sequential color/value steps with clear legend breaks (quantile vs. Jenks natural breaks vs. equal intervals) so outliers do not wash out the middle.',
       ],
       result:
@@ -142,13 +142,13 @@ export const GEOGRAPHY_GUIDES: ChapterGuideMap = {
       'Active remote sensors—Synthetic Aperture Radar (SAR, penetrating clouds and darkness to measure millimeter ground subsidence via interferometry, InSAR) and airborne LiDAR (laser pulses slicing straight through rainforest canopies to map bare terrain and hidden ruins)—complement passive optical constellations (Landsat, Sentinel-2). Accuracy assessment requires confusion matrices (user\'s vs. producer\'s accuracy, Kappa/F1) validated with independent ground-truth points.',
     ],
     commonPitfall:
-      'Mixing layers stored in different map datums or projections without reprojecting—a common silent bug that shifts points by dozens of meters or calculates wildly wrong square-kilometer areas in latitude/longitude degrees.',
+      'Mixing layers stored in different map datums or projections without reprojecting—a common silent bug that shifts points by dozens of meters or calculates clearly unsupported square-kilometer areas in latitude/longitude degrees.',
     frontier:
       'Fusing high-revisit commercial microsatellites, open Copernicus/Landsat archives, and self-supervised geospatial foundation models for methane-leak detection and global deforestation auditing.',
   },
   'geo-06': {
     fromScratch: [
-      'Population geography tracks where humans live, how fast numbers grow, and how age structures shift over time. Rather than growing forever exponentially, virtually every country marches through the *Demographic Transition Model (DTM)*: Stage 1 (high births, high deaths $\\to$ flat), Stage 2 (sanitation and vaccines slash death rates first while births stay high $\\to$ rapid boom!), Stage 3 (urbanization, women\'s schooling, and falling child mortality pull births down), and Stage 4/5 (low births, low deaths $\\to$ stable or aging, shrinking population).',
+      'Population geography tracks where humans live, how fast numbers grow, and how age structures shift over time. Rather than growing forever exponentially, virtually every country marches through the *Demographic Transition Model (DTM)*: Stage 1 (high births, high deaths $\\to$ flat), Stage 2 (sanitation and vaccines slash death rates first while births stay high $\\to$ rapid boom), Stage 3 (urbanization, women\'s schooling, and falling child mortality pull births down), and Stage 4/5 (low births, low deaths $\\to$ stable or aging, shrinking population).',
       'Watch the *population pyramid* (bars showing males and females by age group): a wide-bottom triangle flags a youthful booming nation needing schools and starter jobs; a narrow-bottom top-heavy urn flags an aging society needing pensions, healthcare, and productivity growth.',
     ],
     analogy:
@@ -160,7 +160,7 @@ export const GEOGRAPHY_GUIDES: ChapterGuideMap = {
       steps: [
         'Calculate total *dependency ratio* $= \\frac{\\text{Youth} + \\text{Elderly}}{\\text{Working Age}}$.',
         'Country A: $(45 + 5)/50 = 1.00$ (one dependent per worker—heavy schooling burden).',
-        'Country B: $(15 + 20)/65 = 0.54$ (nearly two workers per dependent—sweet spot of the *demographic dividend*!).',
+        'Country B: $(15 + 20)/65 = 0.54$ (nearly two workers per dependent—sweet spot of the *demographic dividend*).',
         'Project 25 years forward: Country B\'s massive working cohort retires together, spiking elderly dependency while shrinking the base of new taxpayers.',
       ],
       result:
@@ -207,7 +207,7 @@ export const GEOGRAPHY_GUIDES: ChapterGuideMap = {
   'geo-08': {
     fromScratch: [
       'Walk down almost any city street and you are reading a *cultural landscape*—the physical signature left by generations of human values, migration, architecture, religion, farms, and signage. Carl Sauer summarized this cleanly: culture is the agent, nature is the medium, and the *cultural landscape* is the visible result.',
-      'Geography rejects *environmental determinism* (the old flawed claim that climate alone dictates intelligence or culture). Instead, *possibilism* notes that nature sets constraints and menus—no rice paddies in Arctic permafrost—while human creativity, trade, and technology pick wildly different ways of living inside identical environments.',
+      'Geography rejects *environmental determinism* (the old flawed claim that climate alone dictates intelligence or culture). Instead, *possibilism* notes that nature sets constraints and menus—no rice paddies in Arctic permafrost—while human creativity, trade, and technology pick widely different ways of living inside identical environments.',
     ],
     analogy:
       'A cultural landscape works like a palimpsest—an old parchment written over ten times where faint erased Greek letters still peek right out underneath today\'s storefront neon signs.',
@@ -245,7 +245,7 @@ export const GEOGRAPHY_GUIDES: ChapterGuideMap = {
       setup:
         'A 1-mile beach has swimmers spread evenly from end to end. Two ice-cream carts charge identical prices and want the most customers.',
       steps: [
-        'Social optimum: park Cart A at 0.25 miles and Cart B at 0.75 miles—nobody walks more than a quarter mile!',
+        'Social optimum: park Cart A at 0.25 miles and Cart B at 0.75 miles—nobody walks more than a quarter mile.',
         'Test Nash temptation: Cart A realizes creeping right to 0.45 steals half of Cart B\'s middle customers without losing its own left flank.',
         'Cart B retaliates symmetrically, pushing inward too.',
         'Equilibrium: both carts park bumper-to-bumper right at **0.50 miles**—explaining auto rows, rival pharmacy corners, and clustered fast-food exits.',
@@ -254,7 +254,7 @@ export const GEOGRAPHY_GUIDES: ChapterGuideMap = {
         'Spatial clustering arises both from shared customer convenience (comparison shopping) and strategic competition to avoid losing the center.',
     },
     deepDive: [
-      'Economic geography scales from von Thünen\'s classic concentric agricultural rings (balancing perishability and transport cost against land rent—yielding bid-rent curves still visible inside urban skylines!) through Alfred Weber\'s industrial location triangle (minimizing raw-material vs. finished-good shipping weights) to Paul Krugman\'s *New Economic Geography*, showing how tiny historical accidents lock in durable industrial clusters (*agglomeration economies*: thick specialized labor pools, shared suppliers, rapid knowledge spillovers—e.g., Silicon Valley, Shenzhen, Hollywood).',
+      'Economic geography scales from von Thünen\'s classic concentric agricultural rings (balancing perishability and transport cost against land rent—yielding bid-rent curves still visible inside urban skylines) through Alfred Weber\'s industrial location triangle (minimizing raw-material vs. finished-good shipping weights) to Paul Krugman\'s *New Economic Geography*, showing how tiny historical accidents lock in durable industrial clusters (*agglomeration economies*: thick specialized labor pools, shared suppliers, rapid knowledge spillovers—e.g., Silicon Valley, Shenzhen, Hollywood).',
       'Containerization (1956 onward) slashed maritime freight costs dramatically, detaching factories from customer markets and enabling fragmented *global value chains*—yet *sticky* high-trust R&D, finance, and design remain extraordinarily concentrated inside select superstar metro regions.',
     ],
     commonPitfall:
@@ -283,7 +283,7 @@ export const GEOGRAPHY_GUIDES: ChapterGuideMap = {
         'Housing prices emerge from the collision between strong urban demand (*agglomeration*) and elastic physical housing supply (*permitting, transit, land*).',
     },
     deepDive: [
-      'Classic urban morphology diagrams (Burgess concentric zones, Hoyt wedges, Harris–Ullman multiple nuclei) reflect 20th-century North American streetcars and highways—contrasting sharply with European compact historic cores, Latin American *favela* / informal-settlement peripheries, and polycentric Asian mega-corridors (Tokyo, Pearl River Delta). Zipf\'s Law (*rank-size rule*) notes an astonishing empirical regularity across many nations: the $r$-th largest city tends toward roughly $1/r$ the size of the largest (*primate* city exceptions reflect colonial extraction or hyper-centralized capitals).',
+      'Classic urban morphology diagrams (Burgess concentric zones, Hoyt wedges, Harris–Ullman multiple nuclei) reflect 20th-century North American streetcars and highways—contrasting sharply with European compact historic cores, Latin American *favela* / informal-settlement peripheries, and polycentric Asian mega-corridors (Tokyo, Pearl River Delta). Zipf\'s Law (*rank-size rule*) notes an striking empirical regularity across many nations: the $r$-th largest city tends toward roughly $1/r$ the size of the largest (*primate* city exceptions reflect colonial extraction or hyper-centralized capitals).',
       'Econometric studies distinguish *supply-side* housing elasticity (where permissive zoning lowers rents citywide via *filtering* chains—moving into new homes frees up older, cheaper ones) from *tenant-protection* policies (targeted vouchers, anti-eviction counsel, public/social housing preserving affordability inside rapid transitions).',
     ],
     commonPitfall:
@@ -293,7 +293,7 @@ export const GEOGRAPHY_GUIDES: ChapterGuideMap = {
   },
   'geo-11': {
     fromScratch: [
-      'Urban planning arranges streets, parks, pipes, schools, transit lines, and land-use zones so millions of strangers share a city safely and joyfully. Its single most counterintuitive discovery in transport is *induced demand*: widening a jammed highway to fix traffic almost always fills right back up within a few years—because smoother driving silently lures drivers off buses, shifts off-peak trips into rush hour, and spurs farther suburban sprawl!',
+      'Urban planning arranges streets, parks, pipes, schools, transit lines, and land-use zones so millions of strangers share a city safely and joyfully. Its single most counterintuitive discovery in transport is *induced demand*: widening a jammed highway to fix traffic almost always fills right back up within a few years—because smoother driving silently lures drivers off buses, shifts off-peak trips into rush hour, and spurs farther suburban sprawl.',
       'Cities solve congestion not by cramming bigger roads through downtown, but by moving *people* instead of metal boxes: dedicated bus rapid transit, subways, safe protected bike lanes, mixed-use neighborhoods where groceries sit downstairs (*15-minute city*), and honest congestion pricing during peak rush hours.',
     ],
     analogy:

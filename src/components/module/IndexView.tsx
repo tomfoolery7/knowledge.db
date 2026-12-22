@@ -66,7 +66,7 @@ export function IndexView({ catalogs, chapters, disclaimer, onOpenChapter }: Ind
       {/* Catalog switcher + Search */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="overflow-x-auto pb-1">
-          <div className="inline-flex items-center gap-1 bg-[#111111] border border-[#222222] p-1">
+          <div className="inline-flex items-center gap-1 bg-[#111111] border border-[#222222] p-1 rounded-lg">
             {catalogs.map((cat) => (
               <button
                 key={cat.id}
@@ -74,7 +74,7 @@ export function IndexView({ catalogs, chapters, disclaimer, onOpenChapter }: Ind
                 onClick={() => handleCatalogChange(cat)}
                 className={`px-4 py-2 text-xs font-medium tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeCatalog.id === cat.id
-                    ? 'bg-[#EFEFEF] text-[#080808]'
+                    ? 'bg-[#EFEFEF] text-[#080808] rounded-md'
                     : 'text-[#858585] hover:text-[#EFEFEF]'
                 }`}
               >
@@ -91,7 +91,7 @@ export function IndexView({ catalogs, chapters, disclaimer, onOpenChapter }: Ind
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter..."
-            className="w-full bg-[#0E0E0E] border border-[#242424] pl-9 pr-3 py-2 text-xs text-[#EFEFEF] placeholder-[#7A7A7A] focus:outline-none focus:border-[#555555]"
+            className="w-full bg-[#0E0E0E] border border-[#242424] rounded-md pl-9 pr-3 py-2 text-xs text-[#EFEFEF] placeholder-[#7A7A7A] focus:outline-none focus:border-[#555555]"
           />
         </div>
       </div>

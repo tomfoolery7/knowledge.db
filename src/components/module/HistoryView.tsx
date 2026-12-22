@@ -22,13 +22,13 @@ export function HistoryView({ timeline, schools }: HistoryViewProps) {
       </div>
 
       {/* Mode Switch */}
-      <div className="inline-flex items-center gap-1 bg-[#111111] border border-[#222222] p-1">
+      <div className="inline-flex items-center gap-1 bg-[#111111] border border-[#222222] p-1 rounded-lg">
         {timeline.length > 0 && (
           <button
             type="button"
             onClick={() => setTab('timeline')}
             className={`px-4 py-2 text-xs font-medium tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              tab === 'timeline' ? 'bg-[#EFEFEF] text-[#080808]' : 'text-[#858585] hover:text-[#EFEFEF]'
+              tab === 'timeline' ? 'bg-[#EFEFEF] text-[#080808] rounded-md' : 'text-[#858585] hover:text-[#EFEFEF] rounded-md'
             }`}
           >
             Timeline ({timeline.length})
@@ -39,7 +39,7 @@ export function HistoryView({ timeline, schools }: HistoryViewProps) {
             type="button"
             onClick={() => setTab('schools')}
             className={`px-4 py-2 text-xs font-medium tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              tab === 'schools' ? 'bg-[#EFEFEF] text-[#080808]' : 'text-[#858585] hover:text-[#EFEFEF]'
+              tab === 'schools' ? 'bg-[#EFEFEF] text-[#080808] rounded-md' : 'text-[#858585] hover:text-[#EFEFEF] rounded-md'
             }`}
           >
             Schools ({schools.length})

@@ -12,7 +12,7 @@ export const MATH_GUIDES: ChapterGuideMap = {
       setup: 'Prove $1 + 2 + \\dots + n = \\frac{n(n+1)}{2}$ for every integer $n \\ge 1$, then compute $7^{100} \\bmod 12$.',
       steps: [
         '**Base case ($n = 1$):** Left side is $1$; right side is $\\frac{1(2)}{2} = 1$. Matches.',
-        '**Inductive step:** Assume $1 + \\dots + k = \\frac{k(k+1)}{2}$. Add $(k+1)$ to both sides: $\\frac{k(k+1)}{2} + (k+1) = (k+1)\\left(\\frac{k}{2}+1\\right) = \\frac{(k+1)(k+2)}{2}$. Domino $k$ knocks over domino $k+1$!',
+        '**Inductive step:** Assume $1 + \\dots + k = \\frac{k(k+1)}{2}$. Add $(k+1)$ to both sides: $\\frac{k(k+1)}{2} + (k+1) = (k+1)\\left(\\frac{k}{2}+1\\right) = \\frac{(k+1)(k+2)}{2}$. Domino $k$ knocks over domino $k+1$.',
         '**Clock math:** Compute $7^2 = 49 \\equiv 1 \\pmod{12}$ because $49 = 4 \\cdot 12 + 1$.',
         'Since $7^2$ acts like $1$ on a 12-hour clock, $7^{100} = (7^2)^{50} \\equiv 1^{50} = 1 \\pmod{12}$.'
       ],
@@ -22,7 +22,7 @@ export const MATH_GUIDES: ChapterGuideMap = {
       'Formally, Peano arithmetic constructs $\\mathbb{N}$ from $0$ and a successor function $S(n)$ with the *second-order* induction axiom guaranteeing no stray disconnected chains exist. Constructing $\\mathbb{Z}$ as equivalence classes of pairs $(a,b)$ representing $a - b$, $\\mathbb{Q}$ as pairs $(p,q)$ with $q \\neq 0$, and $\\mathbb{R}$ as Cauchy sequences or Dedekind cuts ensures each extension inherits consistent ring/field laws without circularity.',
       'In $\\mathbb{Z}/n\\mathbb{Z}$, elements coprime to $n$ form the multiplicative group $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ of size $\\varphi(n)$. The Extended Euclidean Algorithm runs in $O(\\log \\min(a,n))$ steps to produce Bézout coefficients $ax + ny = \\gcd(a,n)$, immediately giving $a^{-1} \\equiv x \\pmod n$ whenever $\\gcd(a,n) = 1$.'
     ],
-    commonPitfall: 'Forgetting to divide safely in modular arithmetic: $2x \\equiv 2y \\pmod 6$ does *not* imply $x \\equiv y \\pmod 6$ (check $x=0, y=3$)! You may cancel $a$ modulo $n$ only when $\\gcd(a, n) = 1$.',
+    commonPitfall: 'Forgetting to divide safely in modular arithmetic: $2x \\equiv 2y \\pmod 6$ does *not* imply $x \\equiv y \\pmod 6$ (check $x=0, y=3$). You may cancel $a$ modulo $n$ only when $\\gcd(a, n) = 1$.',
     frontier: 'How do you extend number systems past $\\mathbb{C}$? Quaternions $\\mathbb{H}$ sacrifice commutativity ($ij = -ji$) to model 3D rotations, and octonions $\\mathbb{O}$ sacrifice associativity—after which Hurwitz’s theorem proves no further normed division algebras exist.'
   },
   'math-02': {
@@ -62,7 +62,7 @@ export const MATH_GUIDES: ChapterGuideMap = {
         'Solve $\\det(A - \\lambda I) = (3-\\lambda)^2 - 1 = 0$.',
         'Expand: $\\lambda^2 - 6\\lambda + 8 = (\\lambda - 4)(\\lambda - 2) = 0$, giving eigenvalues $\\lambda_1 = 4$ and $\\lambda_2 = 2$.',
         'For $\\lambda_1 = 4$: $(A - 4I)v = \\begin{pmatrix}-1 & 1\\\\ 1 & -1\\end{pmatrix}v = 0 \\implies v_1 = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\1\\end{pmatrix}$ (diagonal stretched by $4\\times$).',
-        'For $\\lambda_2 = 2$: $(A - 2I)v = \\begin{pmatrix}1 & 1\\\\ 1 & 1\\end{pmatrix}v = 0 \\implies v_2 = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\-1\\end{pmatrix}$ (anti-diagonal stretched by $2\\times$). Notice $v_1 \\cdot v_2 = 0$—perpendicular!'
+        'For $\\lambda_2 = 2$: $(A - 2I)v = \\begin{pmatrix}1 & 1\\\\ 1 & 1\\end{pmatrix}v = 0 \\implies v_2 = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\-1\\end{pmatrix}$ (anti-diagonal stretched by $2\\times$). Notice $v_1 \\cdot v_2 = 0$—perpendicular.'
       ],
       result: '$A$ stretches space $4\\times$ along $y=x$ and $2\\times$ along $y=-x$, rotating an area element by factor $\\det(A) = 4 \\cdot 2 = 8$.'
     },
@@ -70,7 +70,7 @@ export const MATH_GUIDES: ChapterGuideMap = {
       'Not every square matrix diagonalizes over $\\mathbb{C}$ (shears like $\\begin{pmatrix}1 & 1\\\\ 0 & 1\\end{pmatrix}$ are *defective* and require Jordan normal form). However, *normal* matrices ($A^*A = AA^*$)—including real symmetric, skew-symmetric, orthogonal, and Hermitian/unitary matrices—always admit an orthonormal eigenbasis (Spectral Theorem).',
       'For arbitrary $m \\times n$ matrices, the SVD $A = U\\Sigma V^\\top$ exists unconditionally because $A^\\top A$ is symmetric positive semidefinite: its non-negative eigenvalues are $\\sigma_i^2$, its eigenvectors form $V$, and $u_i = Av_i/\\sigma_i$ forms $U$. Condition number $\\kappa(A) = \\sigma_{\\max}/\\sigma_{\\min}$ quantifies exact numerical sensitivity when solving $Ax = b$ on floating-point hardware.'
     ],
-    commonPitfall: 'Assuming matrix multiplication commutes ($AB = BA$). Rotating a book 90° forward then 90° right leaves it in a completely different orientation than rotating right then forward!',
+    commonPitfall: 'Assuming matrix multiplication commutes ($AB = BA$). Rotating a book 90° forward then 90° right leaves it in a completely different orientation than rotating right then forward.',
     frontier: 'Random matrix theory reveals that eigenvalues of giant noisy matrices obey universal laws (Wigner semicircle, Marchenko–Pastur), governing both heavy-atom energy levels and deep-learning generalization.'
   },
   'math-03': {
@@ -88,7 +88,7 @@ export const MATH_GUIDES: ChapterGuideMap = {
         'Apply Lagrange’s theorem: every subgroup splits $S_3$ into equal-sized disjoint cosets, so subgroup size $|H|$ must evenly divide $|G| = 6$.',
         'Since $4$ does not divide $6$ (nor does $5$), no subset of $4$ triangle symmetries can ever stay closed under combining and undoing moves.'
       ],
-      result: 'Possible subgroup sizes are strictly the divisors of $6$: $\\{1, 2, 3, 6\\}$—no brute-force search needed!'
+      result: 'Possible subgroup sizes are strictly the divisors of $6$: $\\{1, 2, 3, 6\\}$—no brute-force search needed.'
     },
     deepDive: [
       'The converse of Lagrange’s theorem is *false* ($A_4$ has order $12$ yet no subgroup of order $6$); Sylow’s theorems provide the exact partial converse for prime powers $p^k \\mid |G|$. The Classification of Finite Simple Groups (completed 2004, spanning >10,000 journal pages) decomposed every finite group into building blocks: cyclic $\\mathbb{Z}_p$, alternating $A_n$ ($n \\ge 5$), Lie-type groups, and 26 sporadic exceptions led by the Monster group.',
@@ -100,9 +100,9 @@ export const MATH_GUIDES: ChapterGuideMap = {
   'math-05': {
     fromScratch: [
       'Flat tabletop geometry (Euclid) says the angles of every triangle add up to $180^\\circ$, and parallel lines stay the same distance apart forever. That feels obvious only because our everyday rooms are tiny compared to Earth’s curve.',
-      'Draw a big triangle on a globe (say from the North Pole down to two points on the equator): it has *three* $90^\\circ$ angles—adding up to **$270^\\circ$**! On a saddle-shaped surface, triangles pinch inward and add up to *less* than $180^\\circ$. Differential geometry turns curvature into something you can measure at every single point with calculus.'
+      'Draw a big triangle on a globe (say from the North Pole down to two points on the equator): it has *three* $90^\\circ$ angles—adding up to **$270^\\circ$**. On a saddle-shaped surface, triangles pinch inward and add up to *less* than $180^\\circ$. Differential geometry turns curvature into something you can measure at every single point with calculus.'
     ],
-    analogy: 'Try wrapping a flat sheet of gift paper tightly around a basketball without creasing or tearing it—impossible! You can wrap it around a soup can cleanly because a can is flat *intrinsically* ($K = 0$), while a sphere is genuinely curved ($K > 0$).',
+    analogy: 'Try wrapping a flat sheet of gift paper tightly around a basketball without creasing or tearing it—impossible. You can wrap it around a soup can cleanly because a can is flat *intrinsically* ($K = 0$), while a sphere is genuinely curved ($K > 0$).',
     workedExample: {
       title: 'Computing Spherical Excess on Earth',
       setup: 'Draw a triangle from the North Pole down to $(0^\\circ, 0^\\circ)$ and $(0^\\circ, 90^\\circ\\text{ E})$ on the equator of a sphere with radius $R$.',
@@ -110,7 +110,7 @@ export const MATH_GUIDES: ChapterGuideMap = {
         'Each meridian meets the equator at a right angle ($90^\\circ$), and $90^\\circ$ longitude separation puts a $90^\\circ$ angle at the North Pole too.',
         'Sum the angles: $90^\\circ + 90^\\circ + 90^\\circ = 270^\\circ$ ($\\frac{3\\pi}{2}$ radians).',
         'Spherical excess: $\\alpha + \\beta + \\gamma - \\pi = \\frac{\\pi}{2}$.',
-        'Check Girard’s theorem / Gauss–Bonnet: triangle covers $\\frac{1}{8}$ of the sphere, so its area is $\\frac{1}{8}(4\\pi R^2) = \\frac{\\pi}{2} R^2$. With $K = 1/R^2$, $\\int K\\,dA = \\frac{1}{R^2}\\cdot \\frac{\\pi}{2}R^2 = \\frac{\\pi}{2}$!'
+        'Check Girard’s theorem / Gauss–Bonnet: triangle covers $\\frac{1}{8}$ of the sphere, so its area is $\\frac{1}{8}(4\\pi R^2) = \\frac{\\pi}{2} R^2$. With $K = 1/R^2$, $\\int K\\,dA = \\frac{1}{R^2}\\cdot \\frac{\\pi}{2}R^2 = \\frac{\\pi}{2}$.'
       ],
       result: 'Angle excess equals $\\int K\\,dA = \\pi/2$—local curvature adds up to global angle distortion.'
     },
@@ -118,7 +118,7 @@ export const MATH_GUIDES: ChapterGuideMap = {
       'On a Riemannian manifold $(M, g)$, distances along curves are $\\int \\sqrt{g_{ij}\\dot{x}^i\\dot{x}^j}\\,dt$. The *Levi-Civita connection* $\\nabla$ defines the unique torsion-free, metric-compatible derivative along curved spaces; *parallel transport* of a vector around an infinitesimal closed loop fails to return identically to itself precisely by the Riemann curvature tensor $R^i{}_{jkl}$.',
       'Contracting $R$ produces the Ricci tensor $R_{ij}$ (measuring volume distortion of geodesic balls) and scalar curvature $R$—feeding directly into Einstein’s field equations $R_{\\mu\\nu} - \\frac{1}{2}R g_{\\mu\\nu} + \\Lambda g_{\\mu\\nu} = \\frac{8\\pi G}{c^4} T_{\\mu\\nu}$. Meanwhile, hyperbolic geometry ($K = -1$) appears naturally in special relativity’s velocity space and modern network embeddings.'
     ],
-    commonPitfall: 'Confusing *extrinsic* curvature (bending a sheet into a cylinder in 3D) with *intrinsic* curvature (changing shortest-path distances measured inside the surface). A cylinder has zero Gaussian curvature despite looking curved!',
+    commonPitfall: 'Confusing *extrinsic* curvature (bending a sheet into a cylinder in 3D) with *intrinsic* curvature (changing shortest-path distances measured inside the surface). A cylinder has zero Gaussian curvature despite looking curved.',
     frontier: 'How does geometry behave when spaces have singularities or discrete graphs? Ollivier–Ricci curvature and optimal transport extend curvature straight into discrete networks and quantum gravity proposals.'
   },
   'math-06': {
@@ -134,21 +134,21 @@ export const MATH_GUIDES: ChapterGuideMap = {
         'Let $p$ be the number of pentagons and $h$ be the number of hexagons. Total faces: $F = p + h$.',
         'Every edge borders $2$ faces, so $2E = 5p + 6h$. Every vertex touches $3$ faces, so $3V = 5p + 6h$.',
         'Plug $V = (5p+6h)/3$ and $E = (5p+6h)/2$ into Euler’s sphere invariant $V - E + F = 2$.',
-        'Compute: $\\left(\\frac{1}{3} - \\frac{1}{2}\\right)(5p + 6h) + (p + h) = -\\frac{5p+6h}{6} + \\frac{6p+6h}{6} = \\frac{p}{6} = 2 \\implies p = 12$!'
+        'Compute: $\\left(\\frac{1}{3} - \\frac{1}{2}\\right)(5p + 6h) + (p + h) = -\\frac{5p+6h}{6} + \\frac{6p+6h}{6} = \\frac{p}{6} = 2 \\implies p = 12$.'
       ],
-      result: 'Notice $h$ cancelled completely! *Any* sphere tiled by pentagons and hexagons (3 per vertex)—from soccer balls to carbon buckyballs ($C_{60}$)—must have **exactly 12 pentagons**.'
+      result: 'Notice $h$ cancelled completely. *Any* sphere tiled by pentagons and hexagons (3 per vertex)—from soccer balls to carbon buckyballs ($C_{60}$)—must have **exactly 12 pentagons**.'
     },
     deepDive: [
       'Algebraic topology replaces impossible continuous-deformation tests with *functorial* algebraic invariants: homotopy groups $\\pi_n(X)$, singular homology $H_n(X; \\mathbb{Z})$ (counting $n$-dimensional voids via chain complexes where $\\partial^2 = 0$), and cohomology rings $H^*(X)$. Brouwer’s fixed-point theorem and the Hairy Ball Theorem follow in a few lines from $\\pi_1$ or Euler characteristics.',
       'Manifolds generalize surfaces to any dimension $n$, with smooth structures allowing differential calculus via atlases of transition maps. Remarkably, in dimension $4$, smoothness and topology diverge dramatically: $\\mathbb{R}^4$ admits *uncountably many* exotic smooth structures homeomorphic yet not diffeomorphic to standard $\\mathbb{R}^4$ (Donaldson, Freedman).'
     ],
-    commonPitfall: 'Thinking two spaces with the same Euler characteristic must be homeomorphic. A sphere has $\\chi = 2$ and a real projective plane $\\mathbb{RP}^2$ has $\\chi = 1$, okay—but a torus $T^2$ and a Klein bottle *both* have $\\chi = 0$ even though one is orientable and the other is not!',
+    commonPitfall: 'Thinking two spaces with the same Euler characteristic must be homeomorphic. A sphere has $\\chi = 2$ and a real projective plane $\\mathbb{RP}^2$ has $\\chi = 1$, okay—but a torus $T^2$ and a Klein bottle *both* have $\\chi = 0$ even though one is orientable and the other is not.',
     frontier: 'Topological Data Analysis (persistent homology) tracks holes across varying distance scales in noisy real-world point clouds—from cancer genomics to materials science—while topological quantum computing braids anyons for fault tolerance.'
   },
   'math-07': {
     fromScratch: [
       'Most of real life changes continuously: a car speeds up, coffee cools down, profits climb and then dip. *Differential calculus* gives you a microscope for change—zooming so tightly into any smooth curve that it looks like a tiny straight ramp whose slope is the exact *instantaneous rate of change* (the derivative).',
-      'Once you know the slope at every point, optimization becomes wonderfully simple: at the very top of a hill or the very bottom of a valley, the ground goes momentarily flat—meaning the derivative equals zero!'
+      'Once you know the slope at every point, optimization becomes wonderfully simple: at the very top of a hill or the very bottom of a valley, the ground goes momentarily flat—meaning the derivative equals zero.'
     ],
     analogy: 'Your car’s odometer shows total distance traveled; your speedometer shows the derivative—how fast distance is changing at this exact instant.',
     workedExample: {
@@ -166,7 +166,7 @@ export const MATH_GUIDES: ChapterGuideMap = {
       'The rigorous $\\varepsilon$-$\\delta$ definition of limit (Cauchy, Weierstrass) banished fuzzy "infinitesimals": $\\lim_{x\\to a} f(x) = L$ means for every target tolerance $\\varepsilon > 0$, some input radius $\\delta > 0$ guarantees $0 < |x-a| < \\delta \\implies |f(x)-L| < \\varepsilon$. Note that differentiability implies continuity, yet continuity does *not* imply differentiability—Weierstrass’s fractal function is continuous everywhere and differentiable nowhere.',
       'In $\\mathbb{R}^n$, the derivative becomes the Jacobian matrix $Df(x)$, the gradient $\\nabla f$ points along steepest ascent, and critical points $\\nabla f = 0$ are classified by eigenvalues of the Hessian matrix $H_f$ (all $>0$: local min; all $<0$: local max; mixed signs: saddle point). Under equality constraints $g(x)=0$, Lagrange multipliers ($\\nabla f = \\lambda \\nabla g$) force level curves to kiss tangentially; KKT conditions extend this to inequalities and convex optimization.'
     ],
-    commonPitfall: 'Stopping after solving $f\'(x) = 0$ without checking *endpoints* or *second derivatives*. On $f(x) = x^3$ at $x=0$, $f\'(0) = 0$ is neither a max nor a min (an inflection point)!',
+    commonPitfall: 'Stopping after solving $f\'(x) = 0$ without checking *endpoints* or *second derivatives*. On $f(x) = x^3$ at $x=0$, $f\'(0) = 0$ is neither a max nor a min (an inflection point).',
     frontier: 'High-dimensional non-convex optimization (training billion-parameter neural networks via stochastic gradient descent) succeeds remarkably often because saddle points—not bad local minima—dominate high-dimensional loss landscapes.'
   },
   'math-08': {
@@ -184,13 +184,13 @@ export const MATH_GUIDES: ChapterGuideMap = {
         'Apply the Fundamental Theorem of Calculus: $F(3) - F(1) = 3^3 - 1^3$.',
         'Compute: $27 - 1 = 26\\text{ m}$.'
       ],
-      result: 'Total displacement is exactly $26\\text{ m}$—zero thin rectangles required!'
+      result: 'Total displacement is exactly $26\\text{ m}$—zero thin rectangles required.'
     },
     deepDive: [
-      'Riemann integration slices the domain ($x$-axis) into thin intervals and fails on wildly discontinuous functions like the Dirichlet indicator $\\mathbf{1}_{\\mathbb{Q}}(x)$. Henri Lebesgue revolutionized analysis by slicing the *range* ($y$-axis) instead via $\\sigma$-algebras and countably additive measures $\\mu$, unlocking the Dominated Convergence Theorem—making limit–integral swaps rigorous and anchoring modern probability theory ($L^p$ spaces).',
+      'Riemann integration slices the domain ($x$-axis) into thin intervals and fails on highly discontinuous functions like the Dirichlet indicator $\\mathbf{1}_{\\mathbb{Q}}(x)$. Henri Lebesgue revolutionized analysis by slicing the *range* ($y$-axis) instead via $\\sigma$-algebras and countably additive measures $\\mu$, unlocking the Dominated Convergence Theorem—making limit–integral swaps rigorous and anchoring modern probability theory ($L^p$ spaces).',
       'In higher dimensions, Green’s theorem, the Divergence Theorem, and classical Stokes’s theorem all collapse into one stunning identity on differential forms: **Generalized Stokes’s Theorem**, $\\int_M d\\omega = \\int_{\\partial M} \\omega$—meaning the net interior swirl/source across any region equals the total flow passing through its outer boundary.'
     ],
-    commonPitfall: 'Forgetting signed area! $\\int_0^{2\\pi} \\sin(x)\\,dx = 0$ because the positive hump cancels the negative hump—if you want *total distance traveled* rather than net displacement, you must integrate $|v(t)|$.',
+    commonPitfall: 'Forgetting signed area. $\\int_0^{2\\pi} \\sin(x)\\,dx = 0$ because the positive hump cancels the negative hump—if you want *total distance traveled* rather than net displacement, you must integrate $|v(t)|$.',
     frontier: 'Stochastic calculus (Itô integration) extends integrals to nowhere-differentiable Brownian motion paths, adding the famous $\\frac{1}{2}\\sigma^2 f\'\'(x)\\,dt$ correction term that underpins physics diffusion and Black–Scholes pricing.'
   },
   'math-09': {
@@ -205,16 +205,16 @@ export const MATH_GUIDES: ChapterGuideMap = {
       steps: [
         'Write $e^{ix} = 1 + ix + \\frac{(ix)^2}{2!} + \\frac{(ix)^3}{3!} + \\frac{(ix)^4}{4!} + \\dots$.',
         'Simplify powers of $i$ ($i^2 = -1, i^3 = -i, i^4 = 1$): $e^{ix} = \\left(1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots\\right) + i\\left(x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\dots\\right)$.',
-        'Recognize the two series as $\\cos x$ and $\\sin x$: $e^{ix} = \\cos x + i\\sin x$ (motion around the unit circle!).',
+        'Recognize the two series as $\\cos x$ and $\\sin x$: $e^{ix} = \\cos x + i\\sin x$ (motion around the unit circle).',
         'Plug in $x = \\pi$: $e^{i\\pi} = \\cos\\pi + i\\sin\\pi = -1 + 0 = -1 \\implies e^{i\\pi} + 1 = 0$.'
       ],
       result: 'Exponential growth along an imaginary direction turns into pure rotation, uniting $e, i, \\pi, 1, 0$ in one equation.'
     },
     deepDive: [
-      'In $\\mathbb{C}$, requiring a derivative to exist independent of approach direction (Cauchy–Riemann equations) triggers astonishing rigidity: once differentiable *once* on an open set (holomorphic), a function is automatically infinitely differentiable and equal to its local power series (analytic)! Cauchy’s integral formula and residue calculus compute daunting real improper integrals via enclosed pole residues: $\\oint f(z)\\,dz = 2\\pi i \\sum \\mathrm{Res}(f, z_k)$.',
+      'In $\\mathbb{C}$, requiring a derivative to exist independent of approach direction (Cauchy–Riemann equations) triggers striking rigidity: once differentiable *once* on an open set (holomorphic), a function is automatically infinitely differentiable and equal to its local power series (analytic). Cauchy’s integral formula and residue calculus compute daunting real improper integrals via enclosed pole residues: $\\oint f(z)\\,dz = 2\\pi i \\sum \\mathrm{Res}(f, z_k)$.',
       'On $L^2$, the Fourier transform $\\hat{f}(\\xi) = \\int f(t)e^{-2\\pi i\\xi t}\\,dt$ is unitary (Parseval/Plancherel energy conservation) and turns convolution into pointwise multiplication—speeding up filtering and signal processing from $O(N^2)$ to $O(N\\log N)$ via the Fast Fourier Transform (FFT). The Heisenberg uncertainty principle drops out straight from Fourier duality: sharper time localization forces wider frequency spread.'
     ],
-    commonPitfall: 'Interchanging infinite sums/limits casually! Uniform convergence preserves continuity and term-by-term integration; pointwise convergence alone can silently break both (as in the Gibbs overshoot around square-wave jumps).',
+    commonPitfall: 'Interchanging infinite sums/limits casually. Uniform convergence preserves continuity and term-by-term integration; pointwise convergence alone can silently break both (as in the Gibbs overshoot around square-wave jumps).',
     frontier: 'Wavelets and compressed sensing outperform classical Fourier bases on sparse, localized spikes (like medical MRI scans), allowing exact signal recovery far below the traditional Nyquist sampling limit.'
   },
   'math-10': {
@@ -222,7 +222,7 @@ export const MATH_GUIDES: ChapterGuideMap = {
       'Combinatorics is the art of counting huge collections systematically—without ever having to list items one by one. Permutations care about *order* (PIN codes, race medals); combinations ignore order (poker hands, selecting a committee).',
       'Even wilder is *generating functions*: you pack an entire infinite sequence of counts into the coefficients of one polynomial/power series, then let ordinary algebra do the hard counting for you.'
     ],
-    analogy: 'Think of the Pigeonhole Principle: if 13 pigeons fly into 12 cubbyholes, at least one cubbyhole *must* hold two pigeons—no fancy math needed, yet it solves astonishing puzzles across computer science and number theory.',
+    analogy: 'Think of the Pigeonhole Principle: if 13 pigeons fly into 12 cubbyholes, at least one cubbyhole *must* hold two pigeons—no fancy math needed, yet it solves striking puzzles across computer science and number theory.',
     workedExample: {
       title: 'Counting Ways to Make 3-Card Pairs & Pascal’s Identity',
       setup: 'How many distinct 5-card poker hands contain a Flush (all same suit, ignoring straight flushes)?',
@@ -238,7 +238,7 @@ export const MATH_GUIDES: ChapterGuideMap = {
       'For sequences obeying linear recurrences like Fibonacci ($F_n = F_{n-1} + F_{n-2}$), the ordinary generating function $F(x) = \\sum F_n x^n$ collapses to the rational function $x/(1 - x - x^2)$. Partial fractions yield Binet’s closed form immediately, while Catalan numbers $C_n = \\frac{1}{n+1}\\binom{2n}{n}$ arise everywhere from balanced parentheses to binary trees via $C(x) = 1 + xC(x)^2$.',
       'When exact counting hits obstacles, the *Inclusion–Exclusion Principle* alternates over- and under-counts cleanly (counting derangements $!n \\approx n!/e$). Paul Erdős’s *probabilistic method* proves combinatorial objects exist non-constructively simply by showing a random object satisfies the property with probability $> 0$—yielding tight lower bounds for Ramsey numbers $R(k,k)$.'
     ],
-    commonPitfall: 'Double-counting overlapping cases! When counting "cards that are hearts OR aces," $13 + 4$ counts the Ace of Hearts twice—always subtract the intersection ($13 + 4 - 1 = 16$).',
+    commonPitfall: 'Double-counting overlapping cases. When counting "cards that are hearts OR aces," $13 + 4$ counts the Ace of Hearts twice—always subtract the intersection ($13 + 4 - 1 = 16$).',
     frontier: 'Extremal combinatorics and additive combinatorics (Szemerédi’s theorem, Green–Tao primes in arithmetic progressions) link finite counting directly back to harmonic analysis and ergodic theory.'
   },
   'math-11': {
@@ -252,11 +252,11 @@ export const MATH_GUIDES: ChapterGuideMap = {
       setup: 'Use the Handshaking Lemma and Pigeonhole Principle on any group of $n \\ge 2$ people (mutual friendships, no self-friendships).',
       steps: [
         'Each person’s friend count (vertex degree) is an integer between $0$ and $n - 1$—that looks like $n$ possible values.',
-        'Can *both* $0$ (knows nobody) and $n - 1$ (knows *everyone*) happen at the same party? No! If someone knows everyone, nobody can know zero people.',
+        'Can *both* $0$ (knows nobody) and $n - 1$ (knows *everyone*) happen at the same party? No. If someone knows everyone, nobody can know zero people.',
         'Therefore, all $n$ people must fit into at most **$n - 1$** possible degree counts (either $\\{0,\\dots,n-2\\}$ or $\\{1,\\dots,n-1\\}$).',
         'By the Pigeonhole Principle, at least two people share the exact same degree.'
       ],
-      result: 'Guaranteed for *every* simple graph with $n \\ge 2$ vertices—no exceptions anywhere in the universe!'
+      result: 'Guaranteed for *every* simple graph with $n \\ge 2$ vertices—no exceptions anywhere in the universe.'
     },
     deepDive: [
       'Euler proved a connected graph allows an Eulerian circuit (traversing every edge once) iff every vertex has *even* degree. Planar graphs (drawable with no crossing edges) obey Kuratowski’s theorem (forbidding $K_5$ and $K_{3,3}$ subdivisions), edge bound $|E| \\le 3|V| - 6$, and the Four Color Theorem (Appel & Haken, 1976—first major computer-assisted proof).',

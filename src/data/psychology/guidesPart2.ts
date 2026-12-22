@@ -236,7 +236,7 @@ export const PSYCHOLOGY_GUIDES_PART_2: ChapterGuideMap = {
   'ch-21': {
     fromScratch: [
       'Forensic and legal psychology asks how human memory, bias, persuasion, and moral judgment operate inside police investigations, courtrooms, and prisons. Because witnesses genuinely want to tell the truth, juries often mistake sincere confidence for accuracy—yet eyewitness memory is malleable, and subtle phrasing or leading lineups can overwrite what someone actually saw within minutes.',
-      'Moral psychology explores how ordinary people decide right from wrong. Surprisingly, quick emotional intuitions ("that feels disgusting or unfair!") often arrive first, and deliberate ethical arguments act like a lawyer arriving second to justify the gut verdict already reached.',
+      'Moral psychology explores how ordinary people decide right from wrong. Surprisingly, quick emotional intuitions ("that feels disgusting or unfair.") often arrive first, and deliberate ethical arguments act like a lawyer arriving second to justify the gut verdict already reached.',
     ],
     analogy:
       'Eyewitness memory is like crime-scene DNA trace evidence: handled cleanly on the first pass it is extraordinarily valuable, yet contaminated once during an interview it can never be wiped completely clean again.',

@@ -39,7 +39,7 @@ export function ModuleOverviewView({
             <button
               type="button"
               onClick={() => onOpenChapter(firstUnread.id)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium bg-[#EFEFEF] text-[#080808] hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium bg-[#EFEFEF] text-[#080808] hover:bg-white rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>
                 {completedCount > 0 ? `Continue ${firstUnread.number}` : 'Start Chapter 01'}
@@ -51,7 +51,7 @@ export function ModuleOverviewView({
             <button
               type="button"
               onClick={() => onSelectSection('models')}
-              className="px-4 py-2.5 text-xs font-medium border border-[#2F2F2F] text-[#EFEFEF] hover:border-[#EFEFEF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-4 py-2.5 text-xs font-medium border border-[#2F2F2F] text-[#EFEFEF] rounded-md hover:border-[#EFEFEF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Models ({module.models.length})
             </button>

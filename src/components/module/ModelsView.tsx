@@ -22,7 +22,7 @@ export function ModelsView({ models, activeModelId, onSelectModel }: ModelsViewP
       </div>
 
       {/* Model tab strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1 bg-[#111111] border border-[#222222] p-1">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1 bg-[#111111] border border-[#222222] p-1 rounded-lg">
         {models.map((tab) => {
           const isActive = tab.id === activeModel.id;
           return (
@@ -32,7 +32,7 @@ export function ModelsView({ models, activeModelId, onSelectModel }: ModelsViewP
               onClick={() => onSelectModel(tab.id)}
               className={`px-3 py-2.5 text-left transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-[#EFEFEF] text-[#080808]'
+                  ? 'bg-[#EFEFEF] text-[#080808] rounded-md'
                   : 'text-[#858585] hover:text-[#EFEFEF] hover:bg-[#171717]'
               }`}
             >

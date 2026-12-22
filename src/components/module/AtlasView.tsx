@@ -64,7 +64,7 @@ export function AtlasView({
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="overflow-x-auto pb-1">
-          <div className="inline-flex items-center gap-1 bg-[#111111] border border-[#222222] p-1">
+          <div className="inline-flex items-center gap-1 bg-[#111111] border border-[#222222] p-1 rounded-lg">
             {(
               [
                 { id: 'all', label: `All (${chapters.length})` },
@@ -79,7 +79,7 @@ export function AtlasView({
                 onClick={() => setStatusFilter(tab.id)}
                 className={`px-3.5 py-1.5 text-xs font-medium tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   statusFilter === tab.id
-                    ? 'bg-[#EFEFEF] text-[#080808]'
+                    ? 'bg-[#EFEFEF] text-[#080808] rounded-md'
                     : 'text-[#858585] hover:text-[#EFEFEF]'
                 }`}
               >
@@ -165,7 +165,7 @@ export function AtlasView({
                   <button
                     type="button"
                     onClick={() => onOpenChapter(chapter.id)}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium border border-[#333333] text-[#EFEFEF] hover:bg-[#EFEFEF] hover:text-[#080808] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium border border-[#333333] text-[#EFEFEF] rounded-md hover:bg-[#EFEFEF] hover:text-[#080808] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {isRead ? (
                       <>

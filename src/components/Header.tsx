@@ -1,8 +1,9 @@
-import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { Check, ChevronDown, Download, Loader2, Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { DISCIPLINES } from '../data/knowledgeMap';
 import { hasModule } from '../data/modules';
 import type { AppView } from '../data/types';
+import { downloadOfflineWebsite } from '../lib/exportOffline';
 
 interface HeaderProps {
   currentView: AppView;
@@ -27,7 +28,27 @@ export function Header({
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [modulesOpen, setModulesOpen] = useState(false);
+  const [exportState, setExportState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
+  const [exportProgress, setExportProgress] = useState<string>('');
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const handleDownloadSite = async () => {
+    if (exportState === 'loading') return;
+    setExportState('loading');
+    setExportProgress('0%');
+    try {
+      await downloadOfflineWebsite(({ loaded, total }) => {
+        setExportProgress(`${Math.round((loaded / total) * 100)}%`);
+      });
+      setExportState('done');
+      setExportProgress('');
+      window.setTimeout(() => setExportState('idle'), 3000);
+    } catch {
+      setExportState('error');
+      setExportProgress('');
+      window.setTimeout(() => setExportState('idle'), 3500);
+    }
+  };
 
   const completedDisciplines = DISCIPLINES.filter((d) => hasModule(d.id));
   const activeDiscipline =
@@ -63,7 +84,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 bg-[#080808]/95 backdrop-blur-sm border-b border-[#1E1E1E]">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 h-14 flex items-center justify-between gap-8">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 h-14 flex items-center justify-between gap-4 sm:gap-8">
         <button
           type="button"
           onClick={() => handleClick(() => onNavigate('home'))}
@@ -85,7 +106,7 @@ export function Header({
             Index
             {(currentView === 'home' || currentView === 'discipline') && (
               <span
-                className="absolute left-0 right-0 -bottom-[17px] h-px bg-[#EFEFEF]"
+                className="absolute left-0 right-0 -bottom-[17px] h-[1.5px] rounded-full bg-[#EFEFEF]"
                 aria-hidden="true"
               />
             )}
@@ -103,7 +124,7 @@ export function Header({
             Stack
             {currentView === 'stack' && (
               <span
-                className="absolute left-0 right-0 -bottom-[17px] h-px bg-[#EFEFEF]"
+                className="absolute left-0 right-0 -bottom-[17px] h-[1.5px] rounded-full bg-[#EFEFEF]"
                 aria-hidden="true"
               />
             )}
@@ -131,7 +152,7 @@ export function Header({
                 />
                 {currentView === 'module' && (
                   <span
-                    className="absolute left-0 right-0 -bottom-[17px] h-px bg-[#EFEFEF]"
+                    className="absolute left-0 right-0 -bottom-[17px] h-[1.5px] rounded-full bg-[#EFEFEF]"
                     aria-hidden="true"
                   />
                 )}
@@ -140,7 +161,7 @@ export function Header({
               {modulesOpen && (
                 <div
                   role="menu"
-                  className="absolute left-0 top-full mt-3 w-64 max-h-[65vh] overflow-y-auto bg-[#0D0D0D] border border-[#262626] divide-y divide-[#1A1A1A]"
+                  className="absolute left-0 top-full mt-3 w-64 max-h-[65vh] overflow-y-auto bg-[#0D0D0D] border border-[#262626] rounded-lg divide-y divide-[#1A1A1A] shadow-xl shadow-black/50"
                 >
                   {completedDisciplines.map((d) => {
                     const isCurrent = currentView === 'module' && activeDisciplineId === d.id;
@@ -179,11 +200,11 @@ export function Header({
           )}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-medium text-[#080808] bg-[#EFEFEF] hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium text-[#080808] bg-[#EFEFEF] hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Search className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Search</span>
@@ -191,8 +212,40 @@ export function Header({
 
           <button
             type="button"
+            onClick={handleDownloadSite}
+            disabled={exportState === 'loading'}
+            title="Download complete offline website (HTML file for PC & mobile)"
+            aria-label="Download offline website"
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-70 disabled:cursor-wait ${
+              exportState === 'done'
+                ? 'border-[#EFEFEF] bg-[#161616] text-[#EFEFEF]'
+                : exportState === 'error'
+                  ? 'border-[#555555] bg-[#141414] text-[#D4D4D4]'
+                  : 'border-[#2A2A2A] bg-[#0F0F0F] text-[#D8D8D8] hover:border-[#4A4A4A] hover:bg-[#161616] hover:text-[#EFEFEF]'
+            }`}
+          >
+            {exportState === 'loading' ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+            ) : exportState === 'done' ? (
+              <Check className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline tabular-nums">
+              {exportState === 'loading'
+                ? exportProgress || 'Bundling...'
+                : exportState === 'done'
+                  ? 'Saved'
+                  : exportState === 'error'
+                    ? 'Retry'
+                    : 'Download'}
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 text-[#B5B5B5] hover:text-[#EFEFEF] transition-colors cursor-pointer"
+            className="md:hidden p-2 rounded-md text-[#B5B5B5] hover:text-[#EFEFEF] hover:bg-[#141414] transition-colors cursor-pointer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >

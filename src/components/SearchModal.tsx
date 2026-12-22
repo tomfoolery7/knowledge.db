@@ -1,7 +1,7 @@
 import { ArrowRight, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DISCIPLINES, getDisciplineById } from '../data/knowledgeMap';
-import { getAllManifests, getLoadedModules, hasModule } from '../data/modules';
+import { getAllManifests, getLoadedModules, hasModule, loadModule } from '../data/modules';
 import type { ModuleSection } from '../data/types';
 import { MathText } from './MathText';
 
@@ -36,7 +36,25 @@ export function SearchModal({
   onOpenModuleTarget,
 }: SearchModalProps) {
   const [query, setQuery] = useState('');
+  const [loadTick, setLoadTick] = useState(0);
+  const [isLoadingAll, setIsLoadingAll] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const manifests = useMemo(() => getAllManifests(), []);
+  const loadedCount = getLoadedModules().length;
+  const totalModuleCount = manifests.length;
+  const isFullyLoaded = loadedCount >= totalModuleCount;
+
+  const handleLoadAll = async () => {
+    if (isLoadingAll || isFullyLoaded) return;
+    setIsLoadingAll(true);
+    try {
+      await Promise.all(manifests.map((m) => loadModule(m.disciplineId)));
+      setLoadTick((t) => t + 1);
+    } finally {
+      setIsLoadingAll(false);
+    }
+  };
 
   useEffect(() => {
     if (isOpen) {
@@ -129,12 +147,25 @@ export function SearchModal({
       const discName = getDisciplineById(mod.disciplineId)?.name ?? mod.disciplineId;
 
       for (const ch of mod.chapters) {
+        const guideText = ch.guide
+          ? [
+              ...ch.guide.fromScratch,
+              ch.guide.analogy,
+              ch.guide.workedExample.title,
+              ch.guide.workedExample.setup,
+              ...ch.guide.workedExample.steps,
+              ch.guide.workedExample.result,
+              ...ch.guide.deepDive,
+              ch.guide.commonPitfall,
+              ch.guide.frontier ?? '',
+            ].join(' ')
+          : '';
         items.push({
           id: `ch-${mod.disciplineId}-${ch.id}`,
           kind: `${discName} · Ch. ${ch.number}`,
           title: ch.title,
           meta: ch.domain,
-          searchText: `${ch.title} ${ch.domain} ${ch.summary} ${ch.coreTerms.join(' ')}`,
+          searchText: `${ch.title} ${ch.domain} ${ch.summary} ${ch.coreTerms.join(' ')} ${guideText}`,
           disciplineId: mod.disciplineId,
           section: 'chapter',
           chapterId: ch.id,
@@ -203,10 +234,23 @@ export function SearchModal({
           section: 'history',
         });
       }
+      for (const q of mod.quiz) {
+        const ch = mod.chapters.find((c) => c.number === q.chapterNumber);
+        items.push({
+          id: `quiz-${mod.disciplineId}-${q.id}`,
+          kind: `${discName} · Quiz`,
+          title: q.prompt,
+          meta: `Ch. ${q.chapterNumber}`,
+          searchText: `${q.prompt} ${q.domain} ${q.explanation} ${q.options.join(' ')}`,
+          disciplineId: mod.disciplineId,
+          section: ch ? 'chapter' : 'glossary',
+          chapterId: ch?.id,
+        });
+      }
     }
 
     return items;
-  }, [isOpen]);
+  }, [isOpen, loadTick, manifests]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -244,7 +288,7 @@ export function SearchModal({
       aria-label="Search knowledge.db"
     >
       <div
-        className="w-full max-w-2xl bg-[#0D0D0D] border border-[#2A2A2A] overflow-hidden"
+        className="w-full max-w-2xl bg-[#0D0D0D] border border-[#2A2A2A] rounded-lg overflow-hidden shadow-2xl shadow-black/60"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-5 py-4 border-b border-[#222222]">
@@ -260,7 +304,7 @@ export function SearchModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 text-[#858585] hover:text-[#EFEFEF] transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-md text-[#858585] hover:text-[#EFEFEF] hover:bg-[#191919] transition-colors cursor-pointer shrink-0"
             aria-label="Close search"
           >
             <X className="w-4 h-4" />
@@ -297,8 +341,24 @@ export function SearchModal({
           )}
         </div>
 
-        <div className="px-5 py-2.5 border-t border-[#1D1D1D] flex items-center justify-between text-xs text-[#858585] font-sans tabular-nums">
-          <span>{allItems.length} indexed</span>
+        <div className="px-5 py-2.5 border-t border-[#1D1D1D] flex items-center justify-between gap-4 text-xs text-[#858585] font-sans tabular-nums">
+          <div className="flex items-center gap-3 min-w-0">
+            <span>{allItems.length} indexed</span>
+            <span className="text-[#4A4A4A]">·</span>
+            <span>
+              {loadedCount}/{totalModuleCount} full-text
+            </span>
+            {!isFullyLoaded && (
+              <button
+                type="button"
+                onClick={handleLoadAll}
+                disabled={isLoadingAll}
+                className="text-[#B8B8B8] hover:text-[#EFEFEF] underline underline-offset-4 decoration-[#4A4A4A] hover:decoration-[#EFEFEF] transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {isLoadingAll ? 'Loading…' : 'Load full archive'}
+              </button>
+            )}
+          </div>
           <span>ESC</span>
         </div>
       </div>

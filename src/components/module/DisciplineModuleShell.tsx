@@ -20,6 +20,7 @@ interface DisciplineModuleShellProps {
   onBackToKnowledge: () => void;
   onSelectSection: (section: ModuleSection) => void;
   onOpenChapter: (chapterId: string) => void;
+  onOpenDiscipline?: (disciplineId: string) => void;
   onSelectModel: (modelId: string) => void;
   onToggleRead: (chapterId: string) => void;
   onToggleBookmark: (chapterId: string) => void;
@@ -36,6 +37,7 @@ export function DisciplineModuleShell({
   onBackToKnowledge,
   onSelectSection,
   onOpenChapter,
+  onOpenDiscipline,
   onSelectModel,
   onToggleRead,
   onToggleBookmark,
@@ -127,15 +129,18 @@ export function DisciplineModuleShell({
 
       {section === 'chapter' && (
         <ChapterView
+          discipline={discipline}
           chapters={module.chapters}
           models={module.models}
           glossary={module.glossary}
+          quiz={module.quiz}
           chapter={activeChapter}
           isRead={readIds.includes(activeChapter.id)}
           isBookmarked={bookmarkedIds.includes(activeChapter.id)}
           onToggleRead={() => onToggleRead(activeChapter.id)}
           onToggleBookmark={() => onToggleBookmark(activeChapter.id)}
           onOpenChapter={onOpenChapter}
+          onOpenDiscipline={onOpenDiscipline}
           onBackToAtlas={() => onSelectSection('atlas')}
           onOpenModel={(modelId) => {
             onSelectModel(modelId);

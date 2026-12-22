@@ -139,7 +139,7 @@ export const SOCIOLOGY_GUIDES: ChapterGuideMap = {
     },
     deepDive: [
       'Theoretical archaeology evolved from *culture-history* (cataloging artifact styles as assumed ethnic tribes) through *processual ("New") archaeology* (Binford: hypothesis testing, ecological adaptation, systems analysis) to *post-processual* critiques (Hodder: emphasizing symbolism, ideology, agency, and recognizing material culture actively shapes social identity rather than passively reflecting it).',
-      'Preservation bias severely skews the record: stone, fired clay, bone, and metal survive millennia, whereas textiles, wooden tools, baskets, and featherwork vanish outside extraordinary bogs, glaciers, or desert tombs. Modern non-invasive tools—ground-penetrating radar, airborne LiDAR, strontium isotope tooth analysis (tracing childhood migration!), and ancient dental calculus residues—recover intimate everyday biographies without destructive digging.',
+      'Preservation bias severely skews the record: stone, fired clay, bone, and metal survive millennia, whereas textiles, wooden tools, baskets, and featherwork vanish outside extraordinary bogs, glaciers, or desert tombs. Modern non-invasive tools—ground-penetrating radar, airborne LiDAR, strontium isotope tooth analysis (tracing childhood migration), and ancient dental calculus residues—recover intimate everyday biographies without destructive digging.',
     ],
     commonPitfall:
       'Confusing archaeology with paleontology—paleontologists study ancient non-human life and dinosaurs (millions of years ago); archaeologists study *human* material culture and behavior.',
@@ -246,7 +246,7 @@ export const SOCIOLOGY_GUIDES: ChapterGuideMap = {
         'Why do modern hospitals, tax offices, and transit agencies rely on rigid forms, job titles, and written rules instead of friendly personal favors?',
       steps: [
         'List Max Weber\'s bureaucratic pillars: clear division of labor, written rules, merit hiring, impersonal equal treatment, and hierarchy.',
-        'Recognize the superpower: impersonality dramatically cuts nepotism, bribery, and arbitrary whims when serving millions of strangers.',
+        'Note the core advantage: impersonality dramatically cuts nepotism, bribery, and arbitrary whims when serving millions of strangers.',
         'Spot the shadow side (*goal displacement*): clerks begin worshipping the checkbox itself instead of the human goal the rule originally protected.',
         'Check modern hybrids: resilient organizations pair clear baseline rules with bounded frontline discretion to handle rare edge cases.',
       ],
@@ -287,13 +287,13 @@ export const SOCIOLOGY_GUIDES: ChapterGuideMap = {
       'Small-world networks combine high local clustering with tiny average path lengths (Milgram\'s "six degrees"). Importantly, the *friendship paradox* proves mathematically that on average your friends have **more** friends than you do—a sampling bias that lets public-health officials monitor flu outbreaks earlier by tracking nominated "friends of random people" rather than purely random individuals.',
     ],
     commonPitfall:
-      'Confusing correlation inside social networks (homophily—similar people chose each other!) with causal contagion (friends *changed* each other)—separating selection from influence requires longitudinal or randomized designs.',
+      'Confusing correlation inside social networks (homophily—similar people chose each other) with causal contagion (friends *changed* each other)—separating selection from influence requires longitudinal or randomized designs.',
     frontier:
       'Auditing whether algorithmic recommendation feeds amplify bridging cross-cutting ties or accelerate homophilic fragmentation and polarization.',
   },
   'soc-11': {
     fromScratch: [
-      'In sociology, *deviance* does not automatically mean evil or cruel—it means any action, belief, or trait that breaks a group\'s current norms (from jaywalking to wearing pajamas to a wedding to peaceful civil disobedience!). What counts as deviant shifts dramatically across eras and cultures: smoking indoors, left-handedness, and voting rights all flipped sides of the rulebook inside living memory.',
+      'In sociology, *deviance* does not automatically mean evil or cruel—it means any action, belief, or trait that breaks a group\'s current norms (from jaywalking to wearing pajamas to a wedding to peaceful civil disobedience). What counts as deviant shifts dramatically across eras and cultures: smoking indoors, left-handedness, and voting rights all flipped sides of the rulebook inside living memory.',
       'Societies maintain order through *social control*—mostly informal (eyebrows, gossip, praise, embarrassment) backed by formal rules (police, courts, prisons). When deep injustice locks unfair rules in place, ordinary citizens organize *social movements*—sustained collective campaigns blending shared grievances, resources, framing, and political openings to rewrite the norms themselves.',
     ],
     analogy:
@@ -322,7 +322,7 @@ export const SOCIOLOGY_GUIDES: ChapterGuideMap = {
   },
   'soc-12': {
     fromScratch: [
-      'Science and technology are often pictured as pure lone breakthroughs floating cleanly above society. *Science and Technology Studies (STS)* shows they are deeply human endeavors shaped by funding priorities, military contracts, peer-review norms, laboratory rivalries, and cultural assumptions—**without** throwing out objective reality!',
+      'Science and technology are often pictured as pure lone breakthroughs floating cleanly above society. *Science and Technology Studies (STS)* shows they are deeply human endeavors shaped by funding priorities, military contracts, peer-review norms, laboratory rivalries, and cultural assumptions—**without** throwing out objective reality.',
       'At the same time, technologies are never purely neutral tools: the way a bridge, smartphone app, or medical algorithm is designed quietly nudges certain uses while blocking others (*affordances* and "scripts"). Understanding both directions—how society shapes tech AND how tech reshapes society—protects us from blind hype and panicked technophobia alike.',
     ],
     analogy:

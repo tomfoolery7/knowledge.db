@@ -42,13 +42,13 @@ export function GlossaryQuizView({ glossary, quiz, chapters, onOpenChapter }: Gl
 
       {/* Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-1 bg-[#111111] border border-[#222222] p-1 w-fit">
+        <div className="inline-flex items-center gap-1 bg-[#111111] border border-[#222222] p-1 rounded-lg w-fit">
           {glossary.length > 0 && (
             <button
               type="button"
               onClick={() => setTab('glossary')}
               className={`px-4 py-2 text-xs font-medium tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                tab === 'glossary' ? 'bg-[#EFEFEF] text-[#080808]' : 'text-[#858585] hover:text-[#EFEFEF]'
+                tab === 'glossary' ? 'bg-[#EFEFEF] text-[#080808] rounded-md' : 'text-[#858585] hover:text-[#EFEFEF] rounded-md'
               }`}
             >
               Glossary ({glossary.length})
@@ -59,7 +59,7 @@ export function GlossaryQuizView({ glossary, quiz, chapters, onOpenChapter }: Gl
               type="button"
               onClick={() => setTab('quiz')}
               className={`px-4 py-2 text-xs font-medium tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                tab === 'quiz' ? 'bg-[#EFEFEF] text-[#080808]' : 'text-[#858585] hover:text-[#EFEFEF]'
+                tab === 'quiz' ? 'bg-[#EFEFEF] text-[#080808] rounded-md' : 'text-[#858585] hover:text-[#EFEFEF] rounded-md'
               }`}
             >
               Quiz ({quiz.length})
@@ -75,7 +75,7 @@ export function GlossaryQuizView({ glossary, quiz, chapters, onOpenChapter }: Gl
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter..."
-              className="w-full bg-[#0E0E0E] border border-[#242424] pl-9 pr-3 py-2 text-xs text-[#EFEFEF] placeholder-[#7A7A7A] focus:outline-none focus:border-[#555555]"
+              className="w-full bg-[#0E0E0E] border border-[#242424] rounded-md pl-9 pr-3 py-2 text-xs text-[#EFEFEF] placeholder-[#7A7A7A] focus:outline-none focus:border-[#555555]"
             />
           </div>
         ) : (

@@ -13,7 +13,7 @@ export const LAW_GUIDES: ChapterGuideMap = {
       setup:
         'A committee must write tax, healthcare, and education laws—with one twist: nobody knows whether they will wake up rich or poor, healthy or disabled, minority or majority, brilliant or average.',
       steps: [
-        'Remove self-serving bias: under the *veil of ignorance*, rigging rules exclusively for billionaires or landlords becomes an insane gamble.',
+        'Remove self-serving bias: under the *veil of ignorance*, rigging rules exclusively for billionaires or landlords becomes an extreme gamble.',
         'Derive basic liberties first: everyone insists on equal freedom of speech, conscience, vote, and fair trial (Rawls\'s *Liberty Principle*).',
         'Test inequality (*Difference Principle*): unequal rewards (like paying surgeons more than clerks) are justified *only* if they improve life for the least-advantaged position too.',
         'Contrast with utilitarianism: utilitarianism might accept crushing a tiny minority to raise average happiness; Rawls protects the floor first.',
@@ -90,7 +90,7 @@ export const LAW_GUIDES: ChapterGuideMap = {
   },
   'law-04': {
     fromScratch: [
-      'How you count votes dramatically changes *who wins*—even when every single voter holds identical opinions! Under *plurality ("first-past-the-post")* winner-take-all districts, winning 35% beats 33% and 32%, strongly nudging politics toward **two big parties** (*Duverger\'s Law*) because smaller parties "waste" votes. Under *proportional representation (PR)*, winning 15% of votes earns roughly 15% of seats, fostering **multi-party coalitions**.',
+      'How you count votes dramatically changes *who wins*—even when every single voter holds identical opinions. Under *plurality ("first-past-the-post")* winner-take-all districts, winning 35% beats 33% and 32%, strongly nudging politics toward **two big parties** (*Duverger\'s Law*) because smaller parties "waste" votes. Under *proportional representation (PR)*, winning 15% of votes earns roughly 15% of seats, fostering **multi-party coalitions**.',
       'Voting also runs straight into *collective action problems* (Mancur Olson). Why do tiny passionate lobbies often beat millions of ordinary taxpayers? Because benefits are **concentrated** (a subsidy worth \\$50 million to ten firms pays them to hire lobbyists) while costs are **diffuse** (\\$1 extra per citizen barely registers enough to protest).',
     ],
     analogy:
@@ -100,10 +100,10 @@ export const LAW_GUIDES: ChapterGuideMap = {
       setup:
         'Three roommates vote on dinner—Pizza (P), Tacos (T), Sushi (S). Rankings: Alice prefers P > T > S; Bob prefers T > S > P; Cara prefers S > P > T.',
       steps: [
-        'Pit Pizza vs. Tacos: Alice & Cara pick P (2–1) $\\implies$ Pizza beats Tacos!',
-        'Pit Tacos vs. Sushi: Alice & Bob pick T (2–1) $\\implies$ Tacos beat Sushi!',
-        'Pit Sushi vs. Pizza: Bob & Cara pick S (2–1) $\\implies$ Sushi beats Pizza!',
-        'Stare at the loop: P > T > S > P—group preference cycles endlessly even though *every single roommate* is 100% consistent!',
+        'Pit Pizza vs. Tacos: Alice & Cara pick P (2–1) $\\implies$ Pizza beats Tacos.',
+        'Pit Tacos vs. Sushi: Alice & Bob pick T (2–1) $\\implies$ Tacos beat Sushi.',
+        'Pit Sushi vs. Pizza: Bob & Cara pick S (2–1) $\\implies$ Sushi beats Pizza.',
+        'Stare at the loop: P > T > S > P—group preference cycles endlessly even though *every single roommate* is 100% consistent.',
       ],
       result:
         'Whoever controls the *agenda* (which matchup gets voted on first) can steer the exact same group to pick *any* dinner they want—revealing why committee rules matter as much as ballots.',
@@ -119,7 +119,7 @@ export const LAW_GUIDES: ChapterGuideMap = {
   },
   'law-05': {
     fromScratch: [
-      'Public policy turns broad political promises into real buses, clean tap water, school lunches, and vaccine clinics. A policy rarely travels smoothly from law text to street reality: it passes through *agenda setting* (getting noticed), *formulation*, *adoption*, *implementation* (street-level bureaucrats like teachers, nurses, and inspectors making thousands of daily calls), and *evaluation* (auditing whether it worked or backfired!).',
+      'Public policy turns broad political promises into real buses, clean tap water, school lunches, and vaccine clinics. A policy rarely travels smoothly from law text to street reality: it passes through *agenda setting* (getting noticed), *formulation*, *adoption*, *implementation* (street-level bureaucrats like teachers, nurses, and inspectors making thousands of daily calls), and *evaluation* (auditing whether it worked or backfired).',
       '*Political economy* reminds us to trace incentives inside government just like inside business: politicians optimize re-election inside short 2–4 year cycles, making visible ribbons today far more tempting than invisible pipe maintenance that prevents a flood in 2045.',
     ],
     analogy:
@@ -236,7 +236,7 @@ export const LAW_GUIDES: ChapterGuideMap = {
   'law-09': {
     fromScratch: [
       'A *constitution* is a nation\'s supreme higher law—harder to amend than ordinary statutes—establishing the ground rules of government AND fencing off core individual rights (free expression, religious conscience, equal protection, fair trial) from fleeting legislative majorities.',
-      '*Judicial review* is the astonishing power of courts to strike down a law passed by an elected parliament when it violates the constitution. That immediately sparks the famous *counter-majoritarian difficulty*: why should unelected judges wearing robes overrule millions of voters? Defenders reply that without an independent umpire, a temporary 51% majority could simply abolish free speech, jail critics, or cancel the next election.',
+      '*Judicial review* is the striking power of courts to strike down a law passed by an elected parliament when it violates the constitution. That immediately sparks the famous *counter-majoritarian difficulty*: why should unelected judges wearing robes overrule millions of voters? Defenders reply that without an independent umpire, a temporary 51% majority could simply abolish free speech, jail critics, or cancel the next election.',
     ],
     analogy:
       'A constitution acts like Ulysses tying himself tightly to the ship\'s mast before sailing past the Sirens: a sober nation binds its own future hands against panic, anger, and short-term temptation.',
@@ -323,7 +323,7 @@ export const LAW_GUIDES: ChapterGuideMap = {
   'law-12': {
     fromScratch: [
       'Criminal law holds the state\'s heaviest weapon—taking away a person\'s liberty or life—so modern legal systems attach extraordinarily strict safeguards (*due process*). Prosecutors must prove **every single element** of the crime *beyond a reasonable doubt* (dramatically higher than civil lawsuits\' "more likely than not" 51% bar), reflecting Blackstone\'s classic principle that convicting an innocent citizen is far worse than letting a guilty one walk free.',
-      'Nearly all serious crimes require two halves paired together: *actus reus* (the forbidden guilty **act**) AND *mens rea* (the guilty **mind**—intent, knowledge, recklessness, or gross negligence). Accidentally grabbing someone else\'s identical black umbrella leaving a café is *not* theft because guilty intent is absent!',
+      'Nearly all serious crimes require two halves paired together: *actus reus* (the forbidden guilty **act**) AND *mens rea* (the guilty **mind**—intent, knowledge, recklessness, or gross negligence). Accidentally grabbing someone else\'s identical black umbrella leaving a café is *not* theft because guilty intent is absent.',
     ],
     analogy:
       'Think of criminal procedure\'s high barrier like a smoke-alarm standard running in reverse: civil court splits money cautiously using a 51% balance scale; criminal court only locks a human cage when proof overwhelms almost every reasonable doubt.',
