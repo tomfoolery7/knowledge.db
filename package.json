@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build:offline": "vite build --config vite.singlefile.config.ts && rm -rf dist-offline",
+    "build": "npm run build:offline && vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist dist-offline server.js public/knowledge-db-offline.html",
     "lint": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts"
   },

@@ -186,16 +186,28 @@ export function StackDiagram({ onOpenDiscipline, showFullPageHeader = false }: S
               const highlighted = isUpstream || isDownstream;
 
               const x1 = a.x + a.w / 2;
-              const y1 = a.y + a.h;
               const x2 = b.x + b.w / 2;
-              const y2 = b.y;
-              const midY = (y1 + y2) / 2;
+              const sameRow = a.y === b.y;
+              let dPath: string;
+              if (sameRow) {
+                const span = Math.abs(x2 - x1);
+                const arch = Math.min(34, 16 + span * 0.045);
+                const baseY = a.y + a.h;
+                dPath = `M ${x1} ${baseY} C ${x1} ${baseY + arch}, ${x2} ${baseY + arch}, ${x2} ${baseY}`;
+              } else {
+                const goingDown = b.y > a.y;
+                const y1 = goingDown ? a.y + a.h : a.y;
+                const y2 = goingDown ? b.y : b.y + b.h;
+                const midY = (y1 + y2) / 2;
+                dPath = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+              }
 
               if (!highlighted) {
+                if (sameRow) return null;
                 return (
                   <path
                     key={`${from}-${to}`}
-                    d={`M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`}
+                    d={dPath}
                     fill="none"
                     stroke="#1D1D1D"
                     strokeWidth="0.9"
@@ -206,7 +218,7 @@ export function StackDiagram({ onOpenDiscipline, showFullPageHeader = false }: S
               return (
                 <path
                   key={`${from}-${to}`}
-                  d={`M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`}
+                  d={dPath}
                   fill="none"
                   stroke={isDownstream ? '#EFEFEF' : '#9A9A9A'}
                   strokeWidth={isDownstream ? '1.5' : '1.25'}

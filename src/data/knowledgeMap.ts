@@ -169,7 +169,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '02.2',
     pillarId: 'natural',
     name: 'Chemistry',
-    stackTier: 2,
+    stackTier: 1,
     subDisciplines: [
       { name: 'General & Inorganic Chemistry' },
       { name: 'Organic Chemistry' },
@@ -193,7 +193,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '02.4',
     pillarId: 'natural',
     name: 'Earth & Space Sciences',
-    stackTier: 2,
+    stackTier: 1,
     subDisciplines: [
       { name: 'Geology & Geophysics' },
       { name: 'Meteorology & Atmospheric Science' },
@@ -217,7 +217,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '02.3',
     pillarId: 'natural',
     name: 'Biology',
-    stackTier: 3,
+    stackTier: 1,
     subDisciplines: [
       { name: 'Cell & Molecular Biology' },
       { name: 'Genetics & Genomics' },
@@ -241,7 +241,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '02.5',
     pillarId: 'natural',
     name: 'Engineering & Technology',
-    stackTier: 4,
+    stackTier: 1,
     subDisciplines: [
       { name: 'Mechanical & Aerospace Engineering' },
       { name: 'Electrical & Electronic Engineering' },
@@ -265,7 +265,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '02.6',
     pillarId: 'natural',
     name: 'Medicine & Health Sciences',
-    stackTier: 4,
+    stackTier: 1,
     subDisciplines: [
       { name: 'Clinical Medicine & Pathology' },
       { name: 'Pharmacology & Therapeutics' },
@@ -289,7 +289,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '02.7',
     pillarId: 'natural',
     name: 'Environmental & Agricultural Science',
-    stackTier: 4,
+    stackTier: 1,
     subDisciplines: [
       { name: 'Agronomy & Crop Science' },
       { name: 'Animal Husbandry & Veterinary Science' },
@@ -315,7 +315,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '03.1',
     pillarId: 'social',
     name: 'Psychology',
-    stackTier: 5,
+    stackTier: 2,
     subDisciplines: [
       { name: 'Methods & Psychometrics' },
       { name: 'Neurobiology & Psychopharmacology' },
@@ -340,7 +340,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '03.2',
     pillarId: 'social',
     name: 'History',
-    stackTier: 5,
+    stackTier: 2,
     subDisciplines: [
       { name: 'Ancient & Classical Civilizations' },
       { name: 'Medieval & Early Modern Eras' },
@@ -365,7 +365,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '03.4',
     pillarId: 'social',
     name: 'Sociology & Anthropology',
-    stackTier: 5,
+    stackTier: 2,
     subDisciplines: [
       { name: 'Social Stratification & Inequality' },
       { name: 'Culture, Ritual & Indigenous Knowledge' },
@@ -389,7 +389,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '03.3',
     pillarId: 'social',
     name: 'Economics',
-    stackTier: 5,
+    stackTier: 2,
     subDisciplines: [
       { name: 'Microeconomics' },
       { name: 'Macroeconomics' },
@@ -413,7 +413,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '03.5',
     pillarId: 'social',
     name: 'Political Science & Law',
-    stackTier: 5,
+    stackTier: 2,
     subDisciplines: [
       { name: 'Political Theory & Philosophy' },
       { name: 'Comparative Politics' },
@@ -437,7 +437,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '03.6',
     pillarId: 'social',
     name: 'Geography & Spatial Sciences',
-    stackTier: 5,
+    stackTier: 2,
     subDisciplines: [
       { name: 'Physical Geography' },
       { name: 'Human & Cultural Geography' },
@@ -460,7 +460,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '03.7',
     pillarId: 'social',
     name: 'Business, Management & Finance',
-    stackTier: 5,
+    stackTier: 2,
     subDisciplines: [
       { name: 'Corporate Finance & Investing' },
       { name: 'Accounting & Auditing' },
@@ -486,7 +486,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '04.1',
     pillarId: 'humanities',
     name: 'Philosophy',
-    stackTier: 6,
+    stackTier: 3,
     subDisciplines: [
       { name: 'Epistemology' },
       { name: 'Metaphysics & Ontology' },
@@ -510,7 +510,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '04.2',
     pillarId: 'humanities',
     name: 'Literature, Linguistics & Media',
-    stackTier: 6,
+    stackTier: 3,
     subDisciplines: [
       { name: 'Phonetics, Syntax & Semantics' },
       { name: 'Historical & Sociolinguistics' },
@@ -534,7 +534,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '04.4',
     pillarId: 'humanities',
     name: 'Religion & Mythology',
-    stackTier: 6,
+    stackTier: 3,
     subDisciplines: [
       { name: 'Comparative World Religions' },
       { name: 'Mythology & Archetypal Narrative' },
@@ -558,7 +558,7 @@ const RAW_DISCIPLINES: RawDisciplineNode[] = [
     code: '04.3',
     pillarId: 'humanities',
     name: 'The Arts',
-    stackTier: 6,
+    stackTier: 3,
     subDisciplines: [
       { name: 'Visual Arts & Art History' },
       { name: 'Music Theory & Composition' },
@@ -597,12 +597,9 @@ export const DISCIPLINES: DisciplineNode[] = RAW_DISCIPLINES.map((d) => ({
 
 export const STACK_TIER_LABELS: Record<number, string> = {
   0: '01 Formal',
-  1: '02 Physics',
-  2: '02 Matter',
-  3: '02 Life',
-  4: '02 Applied',
-  5: '03 Social',
-  6: '04 Humanities',
+  1: '02 Natural',
+  2: '03 Social',
+  3: '04 Humanities',
 };
 
 export const getDisciplineById = (id: string): DisciplineNode | undefined =>

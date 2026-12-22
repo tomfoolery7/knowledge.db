@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { DISCIPLINES } from '../data/knowledgeMap';
 import { hasModule } from '../data/modules';
 import type { AppView } from '../data/types';
-import { downloadOfflineWebsite } from '../lib/exportOffline';
+import { downloadOfflineWebsite, isOfflineBundle } from '../lib/exportOffline';
 
 interface HeaderProps {
   currentView: AppView;
@@ -31,6 +31,7 @@ export function Header({
   const [exportState, setExportState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const [exportProgress, setExportProgress] = useState<string>('');
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const showDownload = !isOfflineBundle();
 
   const handleDownloadSite = async () => {
     if (exportState === 'loading') return;
@@ -210,37 +211,39 @@ export function Header({
             <span>Search</span>
           </button>
 
-          <button
-            type="button"
-            onClick={handleDownloadSite}
-            disabled={exportState === 'loading'}
-            title="Download complete offline website (HTML file for PC & mobile)"
-            aria-label="Download offline website"
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-70 disabled:cursor-wait ${
-              exportState === 'done'
-                ? 'border-[#EFEFEF] bg-[#161616] text-[#EFEFEF]'
-                : exportState === 'error'
-                  ? 'border-[#555555] bg-[#141414] text-[#D4D4D4]'
-                  : 'border-[#2A2A2A] bg-[#0F0F0F] text-[#D8D8D8] hover:border-[#4A4A4A] hover:bg-[#161616] hover:text-[#EFEFEF]'
-            }`}
-          >
-            {exportState === 'loading' ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
-            ) : exportState === 'done' ? (
-              <Check className="w-3.5 h-3.5" aria-hidden="true" />
-            ) : (
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
-            )}
-            <span className="hidden sm:inline tabular-nums">
-              {exportState === 'loading'
-                ? exportProgress || 'Bundling...'
-                : exportState === 'done'
-                  ? 'Saved'
+          {showDownload && (
+            <button
+              type="button"
+              onClick={handleDownloadSite}
+              disabled={exportState === 'loading'}
+              title="Download complete offline website (HTML file for PC & mobile)"
+              aria-label="Download offline website"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-70 disabled:cursor-wait ${
+                exportState === 'done'
+                  ? 'border-[#EFEFEF] bg-[#161616] text-[#EFEFEF]'
                   : exportState === 'error'
-                    ? 'Retry'
-                    : 'Download'}
-            </span>
-          </button>
+                    ? 'border-[#555555] bg-[#141414] text-[#D4D4D4]'
+                    : 'border-[#2A2A2A] bg-[#0F0F0F] text-[#D8D8D8] hover:border-[#4A4A4A] hover:bg-[#161616] hover:text-[#EFEFEF]'
+              }`}
+            >
+              {exportState === 'loading' ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+              ) : exportState === 'done' ? (
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline tabular-nums">
+                {exportState === 'loading'
+                  ? exportProgress || 'Saving...'
+                  : exportState === 'done'
+                    ? 'Saved'
+                    : exportState === 'error'
+                      ? 'Retry'
+                      : 'Download'}
+              </span>
+            </button>
+          )}
 
           <button
             type="button"
