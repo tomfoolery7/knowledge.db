@@ -1,0 +1,6 @@
+{
+  "name": "Psyche",
+  "description": "A minimalist monochromatic encyclopedia and interactive atlas explaining psychology from neural mechanisms to social behavior.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
